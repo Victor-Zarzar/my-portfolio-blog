@@ -1,13 +1,13 @@
 {
   "Layout": {
-    "title": "Victor Zarzar | Desenvolvedor Full Stack",
-    "seoDescription": "Portfólio de Victor Zarzar, desenvolvedor Full Stack com experiência em React, Next.js, TypeScript, Python, FastAPI, Flutter e aplicações web e mobile.",
-    "ogDescription": "Portfólio profissional com desenvolvimento Full Stack, aplicações web, APIs, bancos de dados, infraestrutura e projetos de engenharia de software."
+    "title": "Victor Zarzar | Analista de Infra & DevOps",
+    "seoDescription": "Portfólio de Victor Zarzar, Analista de Infra & DevOps com experiência em Docker, Kubernetes, Terraform, CI/CD, AWS, Azure, observabilidade e APIs em Python/FastAPI.",
+    "ogDescription": "Portfólio profissional com projetos de infraestrutura, DevOps, nuvem, automação de CI/CD, observabilidade e engenharia de software."
   },
   "Manifest": {
     "name": "Portfólio Victor Zarzar",
     "shortName": "Portfólio Victor",
-    "description": "Portfólio profissional com projetos modernos e tecnologias atualizadas."
+    "description": "Portfólio profissional com projetos de infraestrutura, DevOps e automação."
   },
   "AdminNavbar": {
     "hello": "Olá,",
@@ -41,18 +41,18 @@
   },
   "Header": {
     "h1": "Victor Zarzar",
-    "h2": "Desenvolvedor Full Stack",
-    "span": "Portfólio profissional com desenvolvimento Full Stack, aplicações web, APIs, bancos de dados, infraestrutura e projetos de engenharia de software."
+    "h2": "Analista de Infra & DevOps",
+    "span": "Portfólio profissional com infraestrutura, DevOps, nuvem, automação de CI/CD, observabilidade e entrega confiável de aplicações modernas."
   },
   "Skills": {
     "h1": "Habilidades",
-    "p": "Algumas das tecnologias que utilizo no meu dia a dia..."
+    "p": "Algumas das tecnologias que uso no meu dia a dia..."
   },
   "About": {
     "title": "Victor Zarzar | Sobre",
-    "seoDescription": "Conheça a trajetória de Victor Zarzar: desenvolvedor Full Stack com experiência em web e mobile, React, Next.js, Flutter, Python e FastAPI.",
+    "seoDescription": "Conheça a trajetória de Victor Zarzar: Analista de Infra & DevOps com background em desenvolvimento, atuando com Docker, Kubernetes, Terraform, CI/CD, nuvem e observabilidade.",
     "h1": "Sobre",
-    "p": "Meu primeiro contato com programação foi em 2009, usando tecnologias como SQL Server 2000 e MySQL para criar, restaurar e gerenciar bancos de dados, além de desenvolver sites com PHP. Atualmente atuo como Desenvolvedor Full Stack, utilizando tecnologias modernas tanto no front-end quanto no back-end. Busco continuamente aprimorar meus conhecimentos, abraçar o desconhecido e evoluir todos os dias. Novos desafios são sempre bem-vindos. Adoro aprender novas tecnologias e resolver problemas. Apaixonado por café, meus discos de vinil, Rock ’n’ Roll e guitarra. 🤘🏻🎸",
+    "p": "Meu primeiro contato com tecnologia foi em 2009, usando SQL Server 2000 e MySQL para criar, restaurar e gerenciar bancos de dados, além de desenvolver sites com PHP. Ao longo dos anos migrei do desenvolvimento para infraestrutura e automação, e hoje atuo como Analista de Infra & DevOps. Construo e opero ambientes com containers, proxies reversos com HTTPS, pipelines de CI/CD, monitoramento e infraestrutura em nuvem, sempre buscando entregas confiáveis, seguras e reprodutíveis. Minha experiência em desenvolvimento com Python, TypeScript e APIs me ajuda a conectar o código com a infraestrutura. Busco continuamente aprimorar meu conhecimento, abraçar o desconhecido e evoluir todos os dias. Novos desafios são sempre bem-vindos. Adoro aprender novas tecnologias e resolver problemas. Apaixonado por café, meus discos de vinil, Rock ’n’ Roll e guitarra. 🤘🏻🎸",
     "h2": "Idiomas",
     "span1": "Inglês - Proficiência técnica básica",
     "span2": "PT-BR - Nativo",
@@ -60,11 +60,11 @@
   },
   "Courses": {
     "h1": "Cursos",
-    "p": "ls courses/",
+    "p": "ls cursos/",
     "course1": "Do Zero ao Programador em apenas 14 aulas. Dart e Flutter",
     "course2": "TypeScript do básico ao avançado (com React, Express)",
     "course3": "Banco de Dados SQL do ZERO ao Avançado 2023",
-    "course4": "SwiftUI Masterclass 2023 - Desenvolvimento de Apps iOS e Swift",
+    "course4": "SwiftUI Masterclass 2023 - Desenvolvimento de Apps iOS & Swift",
     "course5": "Apps iOS 12 com Swift 5 e Xcode 10 - Básico",
     "course6": "Curso de Web Design: HTML5, CSS3 e JS + 5 Projetos",
     "course7": "Testes Automatizados com Cypress - Básico",
@@ -72,17 +72,17 @@
   },
   "Services": {
     "title": "Victor Zarzar | Serviços",
-    "seoDescription": "Serviços de desenvolvimento web, back-end e Full Stack: sites, APIs e aplicações completas com React, Next.js, Python e FastAPI.",
+    "seoDescription": "Serviços de infraestrutura, DevOps e nuvem: containers, pipelines de CI/CD, Infraestrutura como Código, monitoramento e deploys seguros com Docker, Kubernetes, Terraform e GitHub Actions.",
     "h1": "Serviços",
-    "cardtitle1": "Desenvolvimento Web",
-    "carddescription1": "Sites e aplicações web modernos e responsivos",
-    "p1": "Desenvolvimento de sites e aplicações web personalizados, com foco em desempenho, SEO, acessibilidade e experiência do usuário.",
-    "cardtitle2": "Desenvolvimento Back-end",
-    "carddescription2": "APIs e serviços para aplicações modernas",
-    "p2": "Desenvolvimento de APIs e serviços back-end utilizando Python, FastAPI, TypeScript, bancos de dados SQL, Redis e integrações de aplicações web.",
-    "cardtitle3": "Desenvolvimento Full Stack",
-    "carddescription3": "Aplicações completas, do front-end ao back-end",
-    "p3": "Desenvolvimento de soluções Full Stack integrando interfaces modernas, APIs, autenticação, bancos de dados, Docker e deploy de aplicações."
+    "cardtitle1": "Infraestrutura & Nuvem",
+    "carddescription1": "Ambientes seguros, escaláveis e reprodutíveis",
+    "p1": "Projeto e manutenção de infraestrutura na AWS e Azure, conteinerização com Docker e Kubernetes, proxy reverso com Nginx, HTTPS, rate limiting e Infraestrutura como Código com Terraform e Ansible.",
+    "cardtitle2": "CI/CD & Automação",
+    "carddescription2": "Entregas rápidas, seguras e repetíveis",
+    "p2": "Pipelines de build e deploy com GitHub Actions, testes automatizados, migrações de banco de dados, gerenciamento de ambientes e automação de tarefas operacionais repetitivas.",
+    "cardtitle3": "Observabilidade & Confiabilidade",
+    "carddescription3": "Visibilidade e estabilidade para suas aplicações",
+    "p3": "Monitoramento, logs, métricas e alertas com Grafana, Datadog e Sentry, além de manutenção de Redis e bancos de dados, backups e melhoria contínua de disponibilidade e desempenho."
   },
   "Experiences": {
     "h1": "Experiência Técnica e Formação",
@@ -96,23 +96,23 @@
       "title": "XLabs Security",
       "role": "Desenvolvedor de Software",
       "achievements": "Principais responsabilidades e conquistas:",
-      "description": "Desenvolvi um dashboard completo com autenticação, notificações agendadas e painel administrativo. Construí o frontend com React, TypeScript, Next.js, Tailwind, i18n e Shadcn/UI, incluindo modo escuro. Implementei tabelas com exportação para PDF/Excel e gráficos operacionais. Desenvolvi um aplicativo mobile multiplataforma com Flutter para Android, iOS e Web, utilizando i18n, Provider, Sentry e notificações configuráveis. Construí uma API REST do zero com FastAPI usando Docker, Nginx, HTTPS, rate limiting e Pytest. Mantive APIs com FastAPI, MySQL e Redis, utilizando Alembic para migrações de banco de dados.",
+      "description": "Construí e operei a infraestrutura por trás da plataforma: serviços em containers com Docker, Nginx como proxy reverso com HTTPS e rate limiting, e monitoramento de erros com Sentry. Desenvolvi e mantive uma API REST do zero com FastAPI, usando MySQL e Redis, com migrações via Alembic e testes com Pytest. Também entreguei um dashboard com autenticação, notificações agendadas e painel administrativo (React, TypeScript, Next.js, Tailwind, i18n, Shadcn/UI) e um aplicativo mobile multiplataforma com Flutter para Android, iOS e Web.",
       "local": "São Leopoldo, RS, Brasil · Remoto"
     },
     "freelance": {
       "time": "Dez 2022 – Mar 2023",
       "title": "Freelance",
-      "role": "Testador de QA",
+      "role": "QA Tester",
       "achievements": "Principais responsabilidades e conquistas:",
-      "description": "Testes funcionais, de usabilidade, de carga, de localização, de acessibilidade e de regressão.",
+      "description": "Testes funcionais, de usabilidade, carga, localização, acessibilidade e regressão.",
       "local": "Novo Hamburgo, RS, Brasil · Remoto"
     },
     "freelance-1": {
-      "time": "Mar 2026 - Atual",
+      "time": "Mar 2026 - Presente",
       "title": "Projetos Freelance",
-      "role": "Desenvolvedor Full Stack",
+      "role": "Analista de Infra & DevOps",
       "achievements": "Principais responsabilidades e conquistas:",
-      "description": "Atuando como Desenvolvedor Full Stack em projetos freelance, construindo aplicações modernas de front-end e back-end com React, Next.js, TypeScript, Tanstack, Flutter, Dart, Docker, PostgreSQL, MySQL, Python, APIs, bancos de dados e integrações de serviços, com maior foco em desenvolvimento front-end.",
+      "description": "Atuo em projetos freelance com foco em infraestrutura, automação e entrega: conteinerização com Docker e Kubernetes, Infraestrutura como Código com Terraform e Ansible, pipelines de CI/CD com GitHub Actions, ambientes em nuvem na AWS e Azure, Nginx e observabilidade com Grafana, Datadog e Sentry. Também desenvolvo APIs e aplicações com Python, TypeScript, Next.js, PostgreSQL e MySQL quando o projeto exige.",
       "local": "Novo Hamburgo, RS, Brasil · Remoto"
     },
     "ahanguera1": {
@@ -128,12 +128,12 @@
   },
   "Projects": {
     "title": "Victor Zarzar | Projetos",
-    "seoDescription": "Projetos de Victor Zarzar em desenvolvimento Full Stack: aplicações web e mobile, APIs e bancos de dados, com estatísticas do GitHub.",
+    "seoDescription": "Projetos de Victor Zarzar em infraestrutura, DevOps e automação: containers, pipelines, APIs e aplicações, com estatísticas ao vivo do GitHub.",
     "h1": "Projetos",
     "h2": "Projetos em destaque",
     "seeAll": "Todos os Projetos",
     "titleCard": "Minhas Estatísticas do GitHub",
-    "totalStars": "Total de Estrelas Recebidas",
+    "totalStars": "Total de Estrelas",
     "totalCommits": "Total de Commits",
     "totalPrs": "Total de PRs",
     "totalIssues": "Total de Issues",
@@ -148,23 +148,23 @@
     "p": "Como coletamos, usamos e protegemos suas informações.",
     "h2": "Última atualização: março de 2026",
     "informationCollectedTitle": "01. Informações que Coletamos",
-    "informationCollectedDescription": "Coletamos apenas as informações que você fornece voluntariamente, como seu nome, endereço de e-mail e mensagem ao entrar em contato conosco pelo formulário de contato deste site. Também podemos coletar dados anônimos de navegação, como páginas visitadas e tempo de permanência, para fins de análise e melhoria da experiência.",
+    "informationCollectedDescription": "Coletamos apenas as informações que você fornece voluntariamente, como nome, endereço de e-mail e mensagem ao entrar em contato pelo formulário deste site. Também podemos coletar dados anônimos de navegação, como páginas visitadas e tempo de permanência, para fins de análise e melhoria da experiência.",
     "howWeUseTitle": "02. Como Usamos suas Informações",
-    "howWeUseDescription": "As informações coletadas são utilizadas exclusivamente para responder às suas mensagens, melhorar a experiência de navegação neste site e, quando aplicável, enviar comunicações relevantes mediante o seu consentimento.",
+    "howWeUseDescription": "As informações coletadas são usadas exclusivamente para responder às suas mensagens, melhorar a experiência de navegação neste site e, quando aplicável, enviar comunicações relevantes com o seu consentimento.",
     "dataSharingTitle": "03. Compartilhamento de Dados",
     "dataSharingDescription": "Seus dados pessoais não são vendidos, trocados ou transferidos a terceiros, exceto quando necessário para a operação do site por meio de prestadores de serviço confiáveis, que também são obrigados a manter essas informações em sigilo.",
     "cookiesTitle": "04. Cookies",
-    "cookiesDescription": "Este site pode utilizar cookies para melhorar sua experiência de navegação e entender como o conteúdo é utilizado. Você pode desativar os cookies nas configurações do seu navegador, embora isso possa afetar algumas funcionalidades.",
+    "cookiesDescription": "Este site pode usar cookies para melhorar sua experiência de navegação e entender como o conteúdo é utilizado. Você pode desativar os cookies nas configurações do seu navegador, embora isso possa afetar algumas funcionalidades.",
     "rightsTitle": "05. Seus Direitos",
     "rightsDescription": "Você pode solicitar acesso, correção ou exclusão dos seus dados pessoais a qualquer momento, quando aplicável conforme a legislação vigente. Para isso, utilize os canais de contato disponíveis neste site.",
     "changesTitle": "06. Alterações nesta Política",
     "changesDescription": "Esta Política de Privacidade pode ser atualizada periodicamente para refletir mudanças neste site, em seus serviços ou em obrigações legais. Recomendamos revisar esta página sempre que necessário.",
     "contactTitle": "07. Contato",
-    "contactDescription": "Se você tiver dúvidas sobre esta Política de Privacidade ou sobre como suas informações são tratadas, entre em contato por meio do formulário de contato disponível neste site."
+    "contactDescription": "Se você tiver dúvidas sobre esta Política de Privacidade ou sobre como suas informações são tratadas, entre em contato pelo formulário disponível neste site."
   },
   "Contact": {
     "title": "Victor Zarzar | Contato",
-    "seoDescription": "Fale com Victor Zarzar, desenvolvedor Full Stack, sobre projetos web e mobile, vagas ou parcerias. Envie sua mensagem pelo formulário.",
+    "seoDescription": "Entre em contato com Victor Zarzar, Analista de Infra & DevOps, sobre projetos de infraestrutura e automação, oportunidades de trabalho ou parcerias. Envie uma mensagem.",
     "h1": "Entre em contato ;)",
     "name": "Nome",
     "email": "E-mail",
@@ -178,17 +178,17 @@
     "loading": "Enviando...",
     "emailsucess": "E-mail enviado com sucesso!",
     "cardTitle": "Gostou do meu trabalho? Envie uma mensagem",
-    "cardSubtitle": "Entre em contato enviando uma mensagem ou pelas minhas redes sociais.",
-    "socialText": "Ou fale comigo por",
+    "cardSubtitle": "Fale comigo enviando uma mensagem ou pelas minhas redes sociais.",
+    "socialText": "Ou me encontre em",
     "eyebrow": "Contato",
     "description": "Fique à vontade para entrar em contato preenchendo o formulário abaixo.",
-    "emailrequired": "Por favor, informe seu e-mail.",
-    "invalidemail": "Por favor, informe um endereço de e-mail válido.",
+    "emailrequired": "Informe seu e-mail.",
+    "invalidemail": "Informe um endereço de e-mail válido.",
     "captcha-not-ready": "o captcha não está pronto",
-    "captcha-failed": "falha no captcha. Por favor, tente novamente."
+    "captcha-failed": "falha no captcha. tente novamente."
   },
   "NotFound": {
-    "p": "Desculpe, não conseguimos encontrar esta página.",
+    "p": "Desculpe, não encontramos esta página.",
     "button": "Voltar para o Início"
   },
   "Cookies": {
@@ -205,13 +205,13 @@
   },
   "Blog": {
     "title": "Victor Zarzar | Blog",
-    "seoDescription": "Artigos técnicos de Victor Zarzar sobre React, Next.js, TypeScript, Python, FastAPI, Flutter e desenvolvimento Full Stack web e mobile.",
-    "h1": "Artigos e Publicações",
+    "seoDescription": "Artigos técnicos de Victor Zarzar sobre Docker, Kubernetes, CI/CD, Terraform, nuvem, observabilidade, Python e FastAPI.",
+    "h1": "Artigos & Publicações",
     "h2": "Conteúdo técnico que escrevi recentemente...",
     "p": "Leia mais",
     "year": "Ano",
     "author": "Victor Zarzar",
-    "profession": "Desenvolvedor Full Stack"
+    "profession": "Analista de Infra & DevOps"
   },
   "GlobalError": {
     "title": "Erro na Aplicação",
@@ -224,7 +224,6 @@
     "description": "Ocorreu um erro inesperado ao carregar esta página. Não se preocupe — fomos notificados e você pode continuar navegando normalmente.",
     "return-home": "Voltar para o Início"
   },
-
   "CommandPalette": {
     "searchPlaceholder": "Buscar páginas...",
     "pressToNavigate": "Pressione ⌘K para navegar",
@@ -246,7 +245,7 @@
       "settings": "Configurações",
       "dashboard": "Dashboard",
       "courses": "Cursos",
-      "new-course": "Novo curso",
+      "new-course": "Novo Curso",
       "posts": {
         "index": "Posts",
         "new": "Novo post",
@@ -256,7 +255,7 @@
         "new": "Nova tag"
       },
       "analytics": {
-        "title": "Analytics",
+        "title": "Análises",
         "overview": "Visão geral",
         "traffic": "Tráfego",
         "security": "Segurança"
@@ -264,11 +263,11 @@
     }
   },
   "SignIn": {
-    "title": "Entrar na conta de administrador",
+    "title": "Entrar na conta de Administrador",
     "title-card": "Entrar",
-    "subtitle": "Insira seu e-mail abaixo para entrar na sua conta",
+    "subtitle": "Informe seu e-mail abaixo para acessar sua conta",
     "emailLabel": "E-mail",
-    "emailPlaceholder": "m@example.com",
+    "emailPlaceholder": "m@exemplo.com",
     "passwordLabel": "Senha",
     "forgotPassword": "Esqueceu sua senha?",
     "submit": "Entrar",
@@ -278,7 +277,7 @@
     "signup": "Cadastre-se",
     "invalidemail": "E-mail inválido",
     "passwordrequired": "A senha é obrigatória",
-    "emailrequired": "Por favor, informe seu e-mail.",
+    "emailrequired": "Informe seu e-mail.",
     "passwordmin": "A senha deve ter pelo menos 6 caracteres",
     "passwordmax": "A senha deve ter no máximo 100 caracteres",
     "backToHome": "Voltar para o Início",
@@ -286,25 +285,25 @@
     "error401": "E-mail ou senha incorretos.",
     "error403": "Seu acesso está bloqueado. Entre em contato com o suporte.",
     "captcha-not-ready": "o captcha não está pronto",
-    "captcha-failed": "falha no captcha. Por favor, tente novamente.",
+    "captcha-failed": "falha no captcha. tente novamente.",
     "loading": "Carregando..."
   },
   "SignUp": {
     "title": "Criar conta",
     "subtitle": "Crie sua conta de administrador para acessar o dashboard.",
-    "title-card": "Cadastre-se",
+    "title-card": "Cadastro",
     "nameLabel": "Nome",
     "emailLabel": "E-mail",
     "passwordLabel": "Senha",
     "confirmPasswordLabel": "Confirmar senha",
     "submit": "Criar conta",
     "creatingAccount": "Criando conta...",
-    "nameMin": "O nome deve conter pelo menos 2 caracteres.",
-    "nameMax": "O nome deve conter no máximo 100 caracteres.",
+    "nameMin": "O nome deve ter pelo menos 2 caracteres.",
+    "nameMax": "O nome deve ter no máximo 100 caracteres.",
     "emailRequired": "O e-mail é obrigatório.",
     "invalidEmail": "Informe um endereço de e-mail válido.",
-    "passwordMin": "A senha deve conter pelo menos 6 caracteres.",
-    "passwordMax": "A senha deve conter no máximo 100 caracteres.",
+    "passwordMin": "A senha deve ter pelo menos 6 caracteres.",
+    "passwordMax": "A senha deve ter no máximo 100 caracteres.",
     "confirmPasswordRequired": "Confirme sua senha.",
     "passwordMismatch": "As senhas não coincidem.",
     "captcha-not-ready": "O reCAPTCHA ainda não está pronto.",
@@ -333,24 +332,24 @@
     "captcha-not-ready": "O reCAPTCHA ainda não está pronto.",
     "captcha-failed": "Não foi possível validar o reCAPTCHA.",
     "error429": "Muitas tentativas. Aguarde e tente novamente.",
-    "unexpectedError": "Ocorreu um erro inesperado. Por favor, tente novamente.",
+    "unexpectedError": "Ocorreu um erro inesperado. Tente novamente.",
     "verificationEmailSent": "Enviamos um link de verificação para o seu e-mail."
   },
   "ForgotPassword": {
     "title": "Recuperar senha",
-    "subtitle": "Informe seu endereço de e-mail para receber um link de recuperação de senha.",
+    "subtitle": "Informe seu e-mail para receber um link de recuperação de senha.",
     "title-card": "Esqueceu sua senha?",
     "description": "Informe o e-mail associado à sua conta. Se existir uma conta, enviaremos um link para redefinir sua senha.",
-    "emailPlaceholder": "voce@example.com",
+    "emailPlaceholder": "voce@exemplo.com",
     "invalidEmail": "Informe um endereço de e-mail válido.",
     "submit": "Enviar link de recuperação",
     "sending": "Enviando...",
     "backToSignIn": "Voltar para o login",
     "requestSuccess": "Se existir uma conta com este e-mail, enviaremos instruções para redefinir sua senha.",
     "requestFailed": "Não foi possível solicitar a redefinição de senha.",
-    "unexpectedError": "Ocorreu um erro inesperado. Por favor, tente novamente.",
+    "unexpectedError": "Ocorreu um erro inesperado. Tente novamente.",
     "error429": "Muitas tentativas. Aguarde um momento antes de tentar novamente.",
-    "captcha-not-ready": "A verificação de segurança ainda não está pronta. Por favor, tente novamente.",
+    "captcha-not-ready": "A verificação de segurança ainda não está pronta. Tente novamente.",
     "captcha-failed": "Não foi possível concluir a verificação de segurança."
   },
   "ResetPassword": {
@@ -358,37 +357,37 @@
     "subtitle": "Crie uma nova senha para acessar sua conta.",
     "title-card": "Crie uma nova senha",
     "passwordPlaceholder": "Nova senha",
-    "confirmPasswordPlaceholder": "Confirme a nova senha",
+    "confirmPasswordPlaceholder": "Confirmar nova senha",
     "passwordMin": "Sua senha deve ter pelo menos 8 caracteres.",
-    "confirmPasswordRequired": "Por favor, confirme sua nova senha.",
+    "confirmPasswordRequired": "Confirme sua nova senha.",
     "passwordMismatch": "As senhas não coincidem.",
     "submit": "Redefinir senha",
     "resetting": "Redefinindo...",
     "backToSignIn": "Voltar para o login",
     "resetSuccess": "Sua senha foi redefinida com sucesso.",
     "resetFailed": "Não foi possível redefinir sua senha.",
-    "unexpectedError": "Ocorreu um erro inesperado. Por favor, tente novamente.",
+    "unexpectedError": "Ocorreu um erro inesperado. Tente novamente.",
     "invalidToken": "Este link de recuperação é inválido ou expirou.",
     "invalidOrExpiredToken": "O link de recuperação é inválido ou expirou. Solicite um novo link.",
     "invalidTokenTitle": "Link inválido ou expirado",
     "invalidTokenDescription": "Este link de recuperação não é mais válido. Solicite um novo link para redefinir sua senha.",
-    "requestNewLink": "Solicitar um novo link"
+    "requestNewLink": "Solicitar novo link"
   },
   "twoFactor": {
     "title": "Verificação em duas etapas",
-    "subtitle": "Insira abaixo o código do seu aplicativo Google Authenticator",
+    "subtitle": "Informe abaixo o código do seu aplicativo Google Authenticator",
     "codeLabel": "Código do Google Authenticator",
     "codeLength": "O código deve ter exatamente 6 dígitos",
     "verify": "Verificar",
-    "secureNote": "Sua conta está protegida com autenticação de dois fatores",
+    "secureNote": "Sua conta está protegida com autenticação em duas etapas",
     "backToLogin": "Voltar para o login",
     "codeExpires": "O código expira em 30 segundos",
     "invalidCode": "Código inválido",
     "successVerified": "2FA verificado com sucesso",
     "onlyNumbers": "Somente números são permitidos",
-    "recoveryTitle": "Use um código de recuperação",
+    "recoveryTitle": "Usar um código de recuperação",
     "recoveryCodeLabel": "Código de recuperação",
-    "recoveryCodeRequired": "Insira um código de recuperação",
+    "recoveryCodeRequired": "Informe um código de recuperação",
     "invalidRecoveryCode": "Código de recuperação inválido ou já utilizado",
     "verifyRecovery": "Verificar código de recuperação",
     "useRecoveryCode": "Usar um código de recuperação",
@@ -396,18 +395,18 @@
     "verifying": "Verificando..."
   },
   "twoFactorSetup": {
-    "passwordMinLength": "A senha deve conter pelo menos 6 caracteres.",
+    "passwordMinLength": "A senha deve ter pelo menos 6 caracteres.",
     "passwordMaxLength": "A senha é muito longa.",
-    "codeLength": "O código deve conter 6 dígitos.",
+    "codeLength": "O código deve ter 6 dígitos.",
     "onlyNumbers": "O código deve conter apenas números.",
     "status": {
-      "title": "Autenticação de dois fatores",
+      "title": "Autenticação em duas etapas",
       "enabled": "Ativada",
       "disabled": "Desativada",
       "enabledDescription": "Sua conta está protegida com um aplicativo autenticador.",
       "disabledDescription": "Proteja sua conta de administrador com um aplicativo autenticador.",
       "replaceAuthenticator": "Substituir autenticador",
-      "enable": "Ativar autenticação de dois fatores"
+      "enable": "Ativar autenticação em duas etapas"
     },
     "password": {
       "title": "Confirme sua senha",
@@ -415,17 +414,17 @@
     },
     "authenticator": {
       "title": "Configurar autenticador",
-      "scanDescription": "Escaneie este QR code com seu aplicativo autenticador.",
+      "scanDescription": "Escaneie este QR code com o seu aplicativo autenticador.",
       "codeLabel": "Código do autenticador"
     },
     "recovery": {
       "title": "Salve seus códigos de recuperação",
-      "description": "Guarde estes códigos em um lugar seguro. Cada código de recuperação só pode ser usado uma vez.",
+      "description": "Guarde estes códigos em um local seguro. Cada código de recuperação só pode ser usado uma vez.",
       "copy": "Copiar códigos de recuperação",
       "saved": "Salvei meus códigos de recuperação"
     },
     "completed": {
-      "title": "Autenticação de dois fatores configurada",
+      "title": "Autenticação em duas etapas configurada",
       "description": "Seu autenticador está pronto para proteger sua conta de administrador."
     },
     "actions": {
@@ -438,10 +437,10 @@
     },
     "errors": {
       "replaceAuthenticator": "Não foi possível substituir o autenticador atual.",
-      "startSetup": "Não foi possível iniciar a configuração da autenticação de dois fatores.",
-      "configure": "Não foi possível configurar a autenticação de dois fatores.",
+      "startSetup": "Não foi possível iniciar a configuração da autenticação em duas etapas.",
+      "configure": "Não foi possível configurar a autenticação em duas etapas.",
       "createTotp": "Não foi possível criar o autenticador TOTP.",
-      "unexpectedSetup": "Ocorreu um erro inesperado ao configurar a autenticação de dois fatores.",
+      "unexpectedSetup": "Ocorreu um erro inesperado ao configurar a autenticação em duas etapas.",
       "invalidAuthenticatorCode": "O código do autenticador é inválido.",
       "unexpectedVerification": "Ocorreu um erro inesperado ao verificar o autenticador.",
       "copyRecoveryCodes": "Não foi possível copiar os códigos de recuperação."
@@ -453,7 +452,7 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "description": "Visão geral do conteúdo do seu blog e da atividade de publicação.",
+    "description": "Visão geral do conteúdo do blog e da atividade de publicação.",
     "logout": "Sair",
     "stats": {
       "totalPosts": "Total de posts",
@@ -461,8 +460,8 @@
       "drafts": "Rascunhos"
     },
     "analytics": {
-      "title": "Analytics",
-      "description": "Visão geral do conteúdo do blog, do tráfego do site e da atividade de segurança.",
+      "title": "Análises",
+      "description": "Visão geral do conteúdo do blog, tráfego do site e atividade de segurança.",
       "cards": {
         "totalPosts": "Total de Posts",
         "publishedPosts": "Publicados",
@@ -475,15 +474,15 @@
       },
       "tags": {
         "title": "Principais Tags",
-        "description": "Tags mais utilizadas em posts publicados."
+        "description": "Tags mais usadas nos posts publicados."
       },
       "translations": {
         "title": "Traduções",
         "description": "Traduções de posts disponíveis, agrupadas por idioma."
       },
       "traffic": {
-        "title": "Analytics de Tráfego",
-        "description": "Monitore o tráfego do site, os visitantes e a distribuição geográfica.",
+        "title": "Análise de Tráfego",
+        "description": "Acompanhe o tráfego do site, visitantes e distribuição geográfica.",
         "cards": {
           "pageViews": "Visualizações de página",
           "visitors": "Visitantes",
@@ -509,8 +508,8 @@
         }
       },
       "security": {
-        "title": "Analytics de Segurança",
-        "description": "Monitore a atividade do firewall e os eventos de segurança.",
+        "title": "Análise de Segurança",
+        "description": "Acompanhe a atividade do firewall e eventos de segurança.",
         "cards": {
           "events": "Eventos de segurança",
           "denied": "Negados",
@@ -535,7 +534,7 @@
     },
     "profile": {
       "title": "Perfil",
-      "description": "Gerencie suas informações pessoais e sua foto de perfil.",
+      "description": "Gerencie suas informações pessoais e foto de perfil.",
       "name": "Nome",
       "email": "E-mail",
       "namePlaceholder": "Seu nome",
@@ -546,7 +545,7 @@
       "profileUpdated": "Perfil atualizado com sucesso.",
       "profileUpdatedError": "Não foi possível atualizar o perfil.",
       "validation": {
-        "nameMin": "O nome deve conter pelo menos 2 caracteres.",
+        "nameMin": "O nome deve ter pelo menos 2 caracteres.",
         "invalidEmail": "Informe um endereço de e-mail válido."
       },
       "password": {
@@ -558,7 +557,7 @@
         "minLength": "A senha deve ter pelo menos 8 caracteres.",
         "mismatch": "As senhas não coincidem.",
         "success": "Senha atualizada com sucesso.",
-        "error": "Não foi possível atualizar a senha. Por favor, tente novamente.",
+        "error": "Não foi possível atualizar a senha. Tente novamente.",
         "save": "Atualizar senha"
       }
     },
@@ -586,7 +585,7 @@
         "description": "Veja suas notificações e fique por dentro das atividades recentes."
       },
       "appearance": {
-        "title": "Aparência e Idioma",
+        "title": "Aparência & Idioma",
         "description": "Personalize o tema e o idioma do dashboard."
       },
       "navigation": {
@@ -618,7 +617,7 @@
       },
       "language": {
         "title": "Idioma",
-        "description": "Escolha o idioma utilizado pela aplicação.",
+        "description": "Escolha o idioma usado pela aplicação.",
         "options": {
           "pt": {
             "title": "Português",
@@ -636,8 +635,8 @@
       }
     },
     "traffic": {
-      "title": "Analytics de Tráfego",
-      "description": "Monitore o tráfego do site, os visitantes e a distribuição geográfica.",
+      "title": "Análise de Tráfego",
+      "description": "Acompanhe o tráfego do site, visitantes e distribuição geográfica.",
       "map": {
         "title": "Visitantes por país"
       }
@@ -661,7 +660,7 @@
       "pagination": {
         "show": "Mostrar {size}",
         "previous": "Anterior",
-        "next": "Próximo"
+        "next": "Próxima"
       },
       "actions": {
         "delete": "Excluir tag"
@@ -695,7 +694,7 @@
     },
     "pagination": {
       "previous": "Anterior",
-      "next": "Próximo",
+      "next": "Próxima",
       "show": "Mostrar"
     },
     "recentPosts": {
@@ -717,7 +716,7 @@
       "noResults": "Nenhum resultado encontrado.",
       "pagination": {
         "previous": "Anterior",
-        "next": "Próximo",
+        "next": "Próxima",
         "show": "Mostrar {size}"
       },
       "actions": {
@@ -800,8 +799,8 @@
         },
         "security": {
           "firewallSpike": "{count} requisições foram bloqueadas pelo firewall.",
-          "twoFactorEnabled": "A autenticação de dois fatores foi ativada.",
-          "twoFactorDisabled": "A autenticação de dois fatores foi desativada.",
+          "twoFactorEnabled": "A autenticação em duas etapas foi ativada.",
+          "twoFactorDisabled": "A autenticação em duas etapas foi desativada.",
           "passwordChanged": "Sua senha foi alterada."
         },
         "integration": {
@@ -826,7 +825,7 @@
       "pagination": {
         "show": "Mostrar {size}",
         "previous": "Anterior",
-        "next": "Próximo"
+        "next": "Próxima"
       },
       "table": {
         "title": "Título",
@@ -871,24 +870,22 @@
   },
   "AboutTeaser": {
     "h2": "Sobre mim",
-    "p": "Meu primeiro contato com programação foi em 2009, com SQL Server e PHP. Desde 2022 atuo profissionalmente como Desenvolvedor Full Stack, e adoro aprender novas tecnologias, resolver problemas, café, discos de vinil e Rock ’n’ Roll. 🤘🏻🎸",
+    "p": "Meu primeiro contato com tecnologia foi em 2009, com SQL Server e PHP. Desde 2022 atuo profissionalmente na área e hoje tenho foco em infraestrutura, DevOps e automação. Adoro aprender novas tecnologias, resolver problemas, café, discos de vinil e Rock ’n’ Roll. 🤘🏻🎸",
     "cta": "Saiba mais",
     "since": "Do primeiro código à carreira",
-    "focus": "Web e mobile",
+    "focus": "Infra & DevOps",
     "languages": "Idiomas"
   },
   "ProjectsTeaser": {
     "h2": "Projetos em destaque",
-    "cta": "Ver todos os projetos",
-    "available": "Disponível para novos projetos",
-    "social": "Ou me encontre no"
+    "cta": "Ver todos os projetos"
   },
   "ContactTeaser": {
     "h2": "Vamos trabalhar juntos?",
-    "p": "Tem um projeto, uma oportunidade ou quer apenas trocar uma ideia sobre código? Me mande uma mensagem.",
-    "cta": "Entrar em contato",
+    "p": "Tem um projeto, uma oportunidade ou quer apenas conversar sobre infraestrutura e automação? Envie uma mensagem.",
+    "cta": "Entre em contato",
     "available": "Disponível para novos projetos",
-    "social": "Ou me encontre no"
+    "social": "Ou me encontre em"
   },
   "GitHubActivity": {
     "contributions": "{count} contribuições no último ano"
@@ -896,7 +893,7 @@
   "Footer": {
     "pages": "Páginas",
     "projects": "Projetos",
-    "social": "Redes",
+    "social": "Social",
     "builtWith": "Feito com",
     "rights": "Todos os direitos reservados."
   },
@@ -907,13 +904,13 @@
     "submit": "Inscrever-se",
     "consent": "Ao se inscrever, você concorda em receber e-mails sobre novos posts.",
     "loading": "Inscrevendo...",
-    "success": "Confira sua caixa de entrada para confirmar a inscrição.",
-    "error": "Não foi possível se inscrever. Tente novamente mais tarde.",
-    "captcha-not-ready": "o captcha ainda não está pronto",
+    "success": "Verifique sua caixa de entrada para confirmar a inscrição.",
+    "error": "Não foi possível realizar a inscrição. Tente novamente mais tarde.",
+    "captcha-not-ready": "o captcha não está pronto",
     "captcha-failed": "falha no captcha. tente novamente.",
     "confirmed": "Inscrição confirmada. Obrigado!",
     "invalid": "Este link de confirmação é inválido ou expirou.",
     "emailrequired": "Informe seu e-mail.",
-    "invalidemail": "Informe um e-mail válido."
+    "invalidemail": "Informe um endereço de e-mail válido."
   }
 }

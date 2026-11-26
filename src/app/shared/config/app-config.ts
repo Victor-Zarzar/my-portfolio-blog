@@ -7,8 +7,8 @@ export const WEBSITE_URL = env.NEXT_PUBLIC_WEBSITE_URL;
 export const PROJECT_NAME = "my-portfolio-blog";
 export const TERMINAL_PROMPT = "🧙‍♂️victorzarzar";
 export const TERMINAL = "Terminal - Portfolio";
-export const NODE_VERSION = "v26.13.0";
-export const BUN_VERSION = "v1.4.4";
+export const NODE_VERSION = "v26.13.1";
+export const BUN_VERSION = "v1.4.5";
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/Victor-Zarzar",

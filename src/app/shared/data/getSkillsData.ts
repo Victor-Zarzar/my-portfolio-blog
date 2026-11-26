@@ -1,13 +1,15 @@
 import { Code2, Database, Layers, Smartphone } from "lucide-react";
-import { FaFigma } from "react-icons/fa";
+import { FaAws, FaFigma } from "react-icons/fa";
 import {
   SiAndroidstudio,
-  SiDart,
+  SiAnsible,
+  SiApachekafka,
+  SiDatadog,
   SiDocker,
   SiDrizzle,
+  SiExpo,
   SiFastapi,
   SiFirebase,
-  SiFlutter,
   SiGithubactions,
   SiGrafana,
   SiGraphql,
@@ -25,16 +27,54 @@ import {
   SiSentry,
   SiShadcnui,
   SiSqlite,
+  SiSupabase,
   SiTailwindcss,
   SiTanstack,
   SiTerraform,
   SiTypescript,
   SiXcode,
 } from "react-icons/si";
+import { TbBrandAzure, TbBrandReactNative } from "react-icons/tb";
 import type { SkillCategory } from "@/app/shared/types/skills/skills";
 
 export function getSkillsData(): SkillCategory[] {
   return [
+    {
+      icon: Layers,
+      title: "DevOps & Infra",
+      skills: [
+        { icon: SiDocker, text: "Docker" },
+        { icon: SiKubernetes, text: "Kubernetes" },
+        { icon: SiPortainer, text: "Portainer.io" },
+        { icon: SiNginx, text: "Nginx" },
+        { icon: SiTerraform, text: "Terraform" },
+        { icon: SiGithubactions, text: "GitHub Actions" },
+        { icon: SiGrafana, text: "Grafana" },
+        { icon: SiSentry, text: "Sentry" },
+        { icon: FaAws, text: "AWS" },
+        {
+          icon: TbBrandAzure,
+          text: "Azure",
+        },
+        { icon: SiAnsible, text: "Ansible" },
+        { icon: SiDatadog, text: "DataDog" },
+      ],
+    },
+    {
+      icon: Database,
+      title: "Backend & DB",
+      skills: [
+        { icon: SiGraphql, text: "GraphQL" },
+        { icon: SiPrisma, text: "Prisma" },
+        { icon: SiSqlite, text: "SQLite" },
+        { icon: SiMysql, text: "MySQL" },
+        { icon: SiFastapi, text: "FastAPI" },
+        { icon: SiPython, text: "Python" },
+        { icon: SiApachekafka, text: "Kafka" },
+        { icon: SiDrizzle, text: "Drizzle" },
+        { icon: SiRedis, text: "Redis" },
+      ],
+    },
     {
       icon: Code2,
       title: "Frontend",
@@ -54,39 +94,12 @@ export function getSkillsData(): SkillCategory[] {
       icon: Smartphone,
       title: "Mobile",
       skills: [
-        { icon: SiDart, text: "Dart" },
-        { icon: SiFlutter, text: "Flutter" },
+        { icon: TbBrandReactNative, text: "React Native" },
+        { icon: SiExpo, text: "Expo" },
         { icon: SiAndroidstudio, text: "Android Studio" },
         { icon: SiXcode, text: "Xcode" },
         { icon: SiFirebase, text: "Firebase" },
-      ],
-    },
-    {
-      icon: Database,
-      title: "Backend & DB",
-      skills: [
-        { icon: SiGraphql, text: "GraphQL" },
-        { icon: SiPrisma, text: "Prisma" },
-        { icon: SiSqlite, text: "SQLite" },
-        { icon: SiMysql, text: "MySQL" },
-        { icon: SiFastapi, text: "FastAPI" },
-        { icon: SiPython, text: "Python" },
-        { icon: SiDrizzle, text: "Drizzle" },
-        { icon: SiRedis, text: "Redis" },
-      ],
-    },
-    {
-      icon: Layers,
-      title: "DevOps & Infra",
-      skills: [
-        { icon: SiDocker, text: "Docker" },
-        { icon: SiKubernetes, text: "Kubernetes" },
-        { icon: SiPortainer, text: "Portainer.io" },
-        { icon: SiNginx, text: "Nginx" },
-        { icon: SiTerraform, text: "Terraform" },
-        { icon: SiGithubactions, text: "GitHub Actions" },
-        { icon: SiGrafana, text: "Grafana" },
-        { icon: SiSentry, text: "Sentry" },
+        { icon: SiSupabase, text: "Supabase" },
       ],
     },
   ];

@@ -32,10 +32,9 @@ export default function Header() {
         />
         <div className="max-w-xl">
           <FadeWrapper>
-            <h1 className="text-4xl font-bold md:text-5xl">{t("h1")}</h1>
-            <h2 className="mt-4 text-lg font-semibold text-neutral-600 dark:text-neutral-400 md:text-xl">
+            <h1 className="mt-0 text-lg font-semibold text-neutral-600 dark:text-neutral-400 md:text-xl">
               {t("h2")}
-            </h2>
+            </h1>
             <p className="mt-1 text-lg font-semibold text-neutral-600 dark:text-neutral-400 md:text-xl">
               {t("span")}
             </p>

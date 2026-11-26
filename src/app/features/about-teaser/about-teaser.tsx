@@ -7,12 +7,13 @@ import FadeWrapper from "@/app/shared/wrapper/fade-wrapper";
 import { Link } from "@/i18n/navigation";
 
 const STACK = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Python",
-  "FastAPI",
-  "Flutter",
+  "Docker",
+  "Kubernetes",
+  "Terraform",
+  "Grafana",
+  "Sentry",
+  "AWS",
+  "Azure",
 ];
 const FLAGS = ["en", "pt", "es"] as const;
 
