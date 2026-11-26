@@ -12,13 +12,14 @@ test.describe("Header", () => {
     await dismissCookies(page);
   });
 
-  test("should render name and role", async ({ page }) => {
+  test("should render role and description", async ({ page }) => {
     const hero = page.getByTestId("hero");
     await expect(
-      hero.getByRole("heading", { level: 1, name: "Victor Zarzar" }),
+      hero.getByRole("heading", { level: 1, name: "Infra & DevOps Analyst" }),
     ).toBeVisible();
+    await expect(hero.getByRole("heading", { level: 2 })).toHaveCount(0);
     await expect(
-      hero.getByRole("heading", { level: 2, name: /full stack developer/i }),
+      hero.getByText(/professional portfolio featuring infrastructure/i),
     ).toBeVisible();
   });
 
