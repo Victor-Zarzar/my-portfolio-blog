@@ -2,14 +2,14 @@
 
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
-import type { Props } from "react-activity-calendar";
 import { ActivityCalendar } from "react-activity-calendar";
+import type { CalendarProps } from "@/app/shared/types/calendar/caldendar";
 
 const subscribe = () => () => {
   null;
 };
 
-export function Calendar(props: Props) {
+export function Calendar(props: CalendarProps) {
   const { resolvedTheme } = useTheme();
   const mounted = useSyncExternalStore(
     subscribe,

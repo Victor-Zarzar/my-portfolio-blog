@@ -1,13 +1,13 @@
 {
   "Layout": {
-    "title": "Victor Zarzar | Infra & DevOps Analyst",
-    "seoDescription": "Portfolio of Victor Zarzar, an Infra & DevOps Analyst with experience in Docker, Kubernetes, Terraform, CI/CD, AWS, Azure, observability and Python/FastAPI APIs.",
-    "ogDescription": "Professional portfolio featuring infrastructure, DevOps, cloud, CI/CD automation, observability and software engineering projects."
+    "title": "Victor Zarzar | Full Stack Developer",
+    "seoDescription": "Portfolio of Victor Zarzar, a Full Stack Developer building modern web applications and APIs with React, Next.js, TypeScript, Python/FastAPI, PostgreSQL and MySQL, with solid delivery practices.",
+    "ogDescription": "Professional portfolio featuring full stack development, web applications, APIs, automation and software engineering projects."
   },
   "Manifest": {
     "name": "Victor Zarzar Portfolio",
     "shortName": "Victor Portfolio",
-    "description": "Professional portfolio with infrastructure, DevOps and automation projects."
+    "description": "Professional portfolio with full stack development, web applications and API projects."
   },
   "AdminNavbar": {
     "hello": "Hello,",
@@ -41,8 +41,8 @@
   },
   "Header": {
     "h1": "Victor Zarzar",
-    "h2": "Infra & DevOps Analyst",
-    "span": "Professional portfolio featuring infrastructure, DevOps, cloud, CI/CD automation, observability and reliable delivery of modern applications."
+    "h2": "Full Stack Developer",
+    "span": "Professional portfolio featuring modern web applications, APIs, databases and reliable end-to-end delivery of software."
   },
   "Skills": {
     "h1": "Skills",
@@ -50,9 +50,9 @@
   },
   "About": {
     "title": "Victor Zarzar | About",
-    "seoDescription": "Learn about Victor Zarzar's journey: an Infra & DevOps Analyst with a development background, working with Docker, Kubernetes, Terraform, CI/CD, cloud and observability.",
+    "seoDescription": "Learn about Victor Zarzar's journey: a Full Stack Developer building web applications and APIs with React, Next.js, TypeScript, Python and FastAPI, with solid delivery experience.",
     "h1": "About",
-    "p": "My first contact with technology was in 2009, using SQL Server 2000 and MySQL to create, restore, and manage databases, as well as building websites with PHP. Over the years I moved from development into infrastructure and automation, and today I work as an Infra & DevOps Analyst. I build and operate containerized environments, reverse proxies with HTTPS, CI/CD pipelines, monitoring and cloud infrastructure, always aiming for reliable, secure and reproducible deliveries. My development background in Python, TypeScript and APIs helps me bridge the gap between code and infrastructure. I continuously seek to improve my knowledge, embrace the unknown, and evolve every day. New challenges are always welcome. I love learning new technologies and solving problems. Passionate about coffee, my vinyl records, Rock ’n’ Roll, and guitar. 🤘🏻🎸",
+    "p": "My first contact with technology was in 2009, using SQL Server 2000 and MySQL to create, restore, and manage databases, as well as building websites with PHP. Over the years I grew into full stack development, and today I work as a Full Stack Developer. I build web applications and APIs end to end, from interfaces in React and Next.js to back-ends in Python/FastAPI and TypeScript, with PostgreSQL and MySQL databases, automated testing and CI/CD pipelines. My experience with containers, cloud and monitoring helps me deliver software that is reliable, secure and ready for production. I continuously seek to improve my knowledge, embrace the unknown, and evolve every day. New challenges are always welcome. I love learning new technologies and solving problems. Passionate about coffee, my vinyl records, Rock ’n’ Roll, and guitar. 🤘🏻🎸",
     "h2": "Languages",
     "span1": "English - Basic technical proficiency",
     "span2": "PT-BR - Native",
@@ -72,17 +72,17 @@
   },
   "Services": {
     "title": "Victor Zarzar | Services",
-    "seoDescription": "Infrastructure, DevOps and cloud services: containers, CI/CD pipelines, Infrastructure as Code, monitoring and secure deployments with Docker, Kubernetes, Terraform and GitHub Actions.",
+    "seoDescription": "Full stack development services: web applications, REST APIs, databases, automated testing and deployment with React, Next.js, TypeScript, Python and FastAPI.",
     "h1": "Services",
-    "cardtitle1": "Infrastructure & Cloud",
-    "carddescription1": "Secure, scalable and reproducible environments",
-    "p1": "Design and maintenance of infrastructure on AWS and Azure, containerization with Docker and Kubernetes, reverse proxy with Nginx, HTTPS, rate limiting, and Infrastructure as Code with Terraform and Ansible.",
-    "cardtitle2": "CI/CD & Automation",
-    "carddescription2": "Fast, safe and repeatable deliveries",
-    "p2": "Build and deployment pipelines with GitHub Actions, automated testing, database migrations, environment management, and automation of repetitive operational tasks.",
-    "cardtitle3": "Observability & Reliability",
-    "carddescription3": "Visibility and stability for your applications",
-    "p3": "Monitoring, logs, metrics and alerts with Grafana, Datadog and Sentry, along with Redis and database maintenance, backups, and continuous improvement of availability and performance."
+    "cardtitle1": "Front-end Development",
+    "carddescription1": "Fast, accessible and responsive interfaces",
+    "p1": "Web applications with React, Next.js, TypeScript and Tailwind, including i18n, authentication and admin dashboards, with a focus on performance, accessibility and SEO.",
+    "cardtitle2": "Back-end & APIs",
+    "carddescription2": "Robust and well-documented services",
+    "p2": "REST APIs with Python/FastAPI and TypeScript, PostgreSQL and MySQL databases, Redis caching, migrations, authentication and automated tests.",
+    "cardtitle3": "Delivery & Reliability",
+    "carddescription3": "From code to production with confidence",
+    "p3": "CI/CD pipelines with GitHub Actions, containers with Docker, deployments on cloud platforms, and monitoring with Sentry and Datadog to keep applications stable and fast."
   },
   "Experiences": {
     "h1": "Technical Experience and Education",
@@ -96,7 +96,7 @@
       "title": "XLabs Security",
       "role": "Software Developer",
       "achievements": "Main responsibilities and achievements:",
-      "description": "Built and operated the infrastructure behind the platform: containerized services with Docker, Nginx as reverse proxy with HTTPS and rate limiting, and error monitoring with Sentry. Developed and maintained a REST API from scratch with FastAPI, backed by MySQL and Redis, with Alembic migrations and Pytest test coverage. Also delivered a dashboard with authentication, scheduled notifications and an administrative panel (React, TypeScript, Next.js, Tailwind, i18n, Shadcn/UI), and a cross-platform mobile app with Flutter for Android, iOS and Web.",
+      "description": "Built and maintained the platform end to end: a REST API from scratch with FastAPI, backed by MySQL and Redis, with Alembic migrations and Pytest test coverage. Delivered a dashboard with authentication, scheduled notifications and an administrative panel (React, TypeScript, Next.js, Tailwind, i18n, Shadcn/UI), and a cross-platform mobile app with Flutter for Android, iOS and Web. Also containerized services with Docker, set up Nginx as reverse proxy with HTTPS and rate limiting, and added error monitoring with Sentry.",
       "local": "São Leopoldo, RS, Brazil · Remote"
     },
     "freelance": {
@@ -110,9 +110,9 @@
     "freelance-1": {
       "time": "Mar 2026 - Present",
       "title": "Freelance Projects",
-      "role": "Infra & DevOps Analyst",
+      "role": "Full Stack Developer",
       "achievements": "Main responsibilities and achievements:",
-      "description": "Working on freelance projects focused on infrastructure, automation and delivery: containerization with Docker and Kubernetes, Infrastructure as Code with Terraform and Ansible, CI/CD pipelines with GitHub Actions, cloud environments on AWS and Azure, Nginx, and observability with Grafana, Datadog and Sentry. Also building APIs and applications with Python, TypeScript, Next.js, PostgreSQL and MySQL when the project requires it.",
+      "description": "Working on freelance projects as a full stack developer: web applications and APIs with Next.js, React, TypeScript and Python/FastAPI, using PostgreSQL and MySQL, with automated testing, CI/CD pipelines on GitHub Actions and containerized deployments with Docker. Also supporting cloud and observability needs when the project requires it.",
       "local": "Novo Hamburgo, RS, Brazil · Remote"
     },
     "ahanguera1": {
@@ -128,7 +128,7 @@
   },
   "Projects": {
     "title": "Victor Zarzar | Projects",
-    "seoDescription": "Projects by Victor Zarzar in infrastructure, DevOps and automation: containers, pipelines, APIs and applications, with live GitHub stats.",
+    "seoDescription": "Projects by Victor Zarzar in full stack development: web applications, APIs and automation, with live GitHub stats.",
     "h1": "Projects",
     "h2": "Featured projects",
     "seeAll": "All Projects",
@@ -164,7 +164,7 @@
   },
   "Contact": {
     "title": "Victor Zarzar | Contact",
-    "seoDescription": "Get in touch with Victor Zarzar, Infra & DevOps Analyst, about infrastructure and automation projects, job opportunities or partnerships. Send a message.",
+    "seoDescription": "Get in touch with Victor Zarzar, Full Stack Developer, about web development projects, job opportunities or partnerships. Send a message.",
     "h1": "Get in touch ;)",
     "name": "Name",
     "email": "Email",
@@ -205,13 +205,13 @@
   },
   "Blog": {
     "title": "Victor Zarzar | Blog",
-    "seoDescription": "Technical articles by Victor Zarzar on Docker, Kubernetes, CI/CD, Terraform, cloud, observability, Python and FastAPI.",
+    "seoDescription": "Technical articles by Victor Zarzar on web development, React, Next.js, TypeScript, Python, FastAPI, Docker and CI/CD.",
     "h1": "Articles & Publications",
     "h2": "Technical content I've written recently...",
     "p": "Read more",
     "year": "Year",
     "author": "Victor Zarzar",
-    "profession": "Infra & DevOps Analyst"
+    "profession": "Full Stack Developer"
   },
   "GlobalError": {
     "title": "Application Error",
@@ -870,10 +870,10 @@
   },
   "AboutTeaser": {
     "h2": "About me",
-    "p": "My first contact with technology was in 2009, with SQL Server and PHP. Since 2022 I've worked professionally in tech, and today I focus on infrastructure, DevOps and automation. I love learning new technologies, solving problems, coffee, vinyl records and Rock ’n’ Roll. 🤘🏻🎸",
+    "p": "My first contact with technology was in 2009, with SQL Server and PHP. Since 2022 I've worked professionally in tech, and today I focus on full stack development, building web applications and APIs end to end. I love learning new technologies, solving problems, coffee, vinyl records and Rock ’n’ Roll. 🤘🏻🎸",
     "cta": "Learn more",
     "since": "From first code to career",
-    "focus": "Infra & DevOps",
+    "focus": "Full Stack",
     "languages": "Languages"
   },
   "ProjectsTeaser": {
@@ -882,7 +882,7 @@
   },
   "ContactTeaser": {
     "h2": "Let's work together?",
-    "p": "Have a project, an opportunity or just want to talk about infrastructure and automation? Send me a message.",
+    "p": "Have a project, an opportunity or just want to talk about web development and software? Send me a message.",
     "cta": "Get in touch",
     "available": "Available for new projects",
     "social": "Or find me on"
