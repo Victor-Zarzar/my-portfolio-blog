@@ -46,6 +46,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   typedRoutes: true,
   reactCompiler: true,
   poweredByHeader: false,

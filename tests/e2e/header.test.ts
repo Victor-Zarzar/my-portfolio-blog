@@ -15,11 +15,13 @@ test.describe("Header", () => {
   test("should render role and description", async ({ page }) => {
     const hero = page.getByTestId("hero");
     await expect(
-      hero.getByRole("heading", { level: 1, name: "Infra & DevOps Analyst" }),
+      hero.getByRole("heading", { level: 1, name: "Full Stack Developer" }),
     ).toBeVisible();
     await expect(hero.getByRole("heading", { level: 2 })).toHaveCount(0);
     await expect(
-      hero.getByText(/professional portfolio featuring infrastructure/i),
+      hero.getByText(
+        /professional portfolio featuring modern web applications/i,
+      ),
     ).toBeVisible();
   });
 
