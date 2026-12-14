@@ -20,7 +20,7 @@ test.describe("Header", () => {
     await expect(hero.getByRole("heading", { level: 2 })).toHaveCount(0);
     await expect(
       hero.getByText(
-        /professional portfolio featuring modern web applications/i,
+        /Professional portfolio featuring Full Stack development, web applications, APIs, databases, infrastructure, and software engineering projects/i,
       ),
     ).toBeVisible();
   });

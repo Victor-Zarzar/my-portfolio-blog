@@ -1,8 +1,8 @@
 {
   "Layout": {
     "title": "Victor Zarzar | Full Stack Developer",
-    "seoDescription": "Portfolio of Victor Zarzar, a Full Stack Developer building modern web applications and APIs with React, Next.js, TypeScript, Python/FastAPI, PostgreSQL and MySQL, with solid delivery practices.",
-    "ogDescription": "Professional portfolio featuring full stack development, web applications, APIs, automation and software engineering projects."
+    "seoDescription": "Portfolio of Victor Zarzar, a Full Stack Developer with experience in React, Next.js, TypeScript, Python, FastAPI, Flutter and web and mobile apps.",
+    "ogDescription": "Professional portfolio featuring Full Stack development, web applications, APIs, databases, infrastructure, and software engineering projects."
   },
   "Manifest": {
     "name": "Victor Zarzar Portfolio",
@@ -42,7 +42,7 @@
   "Header": {
     "h1": "Victor Zarzar",
     "h2": "Full Stack Developer",
-    "span": "Professional portfolio featuring modern web applications, APIs, databases and reliable end-to-end delivery of software."
+    "span": "Professional portfolio featuring Full Stack development, web applications, APIs, databases, infrastructure, and software engineering projects."
   },
   "Skills": {
     "h1": "Skills",
@@ -52,7 +52,7 @@
     "title": "Victor Zarzar | About",
     "seoDescription": "Learn about Victor Zarzar's journey: a Full Stack Developer building web applications and APIs with React, Next.js, TypeScript, Python and FastAPI, with solid delivery experience.",
     "h1": "About",
-    "p": "My first contact with technology was in 2009, using SQL Server 2000 and MySQL to create, restore, and manage databases, as well as building websites with PHP. Over the years I grew into full stack development, and today I work as a Full Stack Developer. I build web applications and APIs end to end, from interfaces in React and Next.js to back-ends in Python/FastAPI and TypeScript, with PostgreSQL and MySQL databases, automated testing and CI/CD pipelines. My experience with containers, cloud and monitoring helps me deliver software that is reliable, secure and ready for production. I continuously seek to improve my knowledge, embrace the unknown, and evolve every day. New challenges are always welcome. I love learning new technologies and solving problems. Passionate about coffee, my vinyl records, Rock ’n’ Roll, and guitar. 🤘🏻🎸",
+    "p": "My first contact with programming was in 2009, using technologies such as SQL Server 2000 and MySQL to create, restore, and manage databases, as well as developing websites with PHP. I currently work as a Full Stack Developer, using modern technologies across both front-end and back-end development. I continuously seek to improve my knowledge, embrace the unknown, and evolve every day. New challenges are always welcome. I love learning new technologies and solving problems. Passionate about coffee, my vinyl records, Rock ’n’ Roll, and guitar. 🤘🏻🎸",
     "h2": "Languages",
     "span1": "English - Basic technical proficiency",
     "span2": "PT-BR - Native",
