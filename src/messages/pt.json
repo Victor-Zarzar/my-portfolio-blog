@@ -1,8 +1,8 @@
 {
   "Layout": {
     "title": "Victor Zarzar | Desenvolvedor Full Stack",
-    "seoDescription": "Portfólio de Victor Zarzar, Desenvolvedor Full Stack que constrói aplicações web modernas e APIs com React, Next.js, TypeScript, Python/FastAPI, PostgreSQL e MySQL, com boas práticas de entrega.",
-    "ogDescription": "Portfólio profissional com projetos de desenvolvimento full stack, aplicações web, APIs, automação e engenharia de software."
+    "seoDescription": "Portfólio de Victor Zarzar, desenvolvedor Full Stack com experiência em React, Next.js, TypeScript, Python, FastAPI, Flutter e aplicações web e mobile.",
+    "ogDescription": "Portfólio profissional com desenvolvimento Full Stack, aplicações web, APIs, bancos de dados, infraestrutura e projetos de engenharia de software."
   },
   "Manifest": {
     "name": "Portfólio Victor Zarzar",
@@ -42,7 +42,7 @@
   "Header": {
     "h1": "Victor Zarzar",
     "h2": "Desenvolvedor Full Stack",
-    "span": "Portfólio profissional com aplicações web modernas, APIs, bancos de dados e entrega confiável de software de ponta a ponta."
+    "span": "Portfólio profissional com desenvolvimento Full Stack, aplicações web, APIs, bancos de dados, infraestrutura e projetos de engenharia de software."
   },
   "Skills": {
     "h1": "Habilidades",
@@ -50,9 +50,9 @@
   },
   "About": {
     "title": "Victor Zarzar | Sobre",
-    "seoDescription": "Conheça a trajetória de Victor Zarzar: Desenvolvedor Full Stack que constrói aplicações web e APIs com React, Next.js, TypeScript, Python e FastAPI, com sólida experiência em entrega.",
+    "seoDescription": "Conheça a trajetória de Victor Zarzar: desenvolvedor Full Stack com experiência em web e mobile, React, Next.js, Flutter, Python e FastAPI.",
     "h1": "Sobre",
-    "p": "Meu primeiro contato com a tecnologia foi em 2009, usando SQL Server 2000 e MySQL para criar, restaurar e gerenciar bancos de dados, além de construir sites com PHP. Ao longo dos anos evoluí para o desenvolvimento full stack e hoje atuo como Desenvolvedor Full Stack. Construo aplicações web e APIs de ponta a ponta, das interfaces em React e Next.js aos back-ends em Python/FastAPI e TypeScript, com bancos PostgreSQL e MySQL, testes automatizados e pipelines de CI/CD. Minha experiência com containers, cloud e monitoramento me ajuda a entregar software confiável, seguro e pronto para produção. Busco continuamente aprimorar meus conhecimentos, abraçar o desconhecido e evoluir todos os dias. Novos desafios são sempre bem-vindos. Adoro aprender novas tecnologias e resolver problemas. Apaixonado por café, meus discos de vinil, Rock ’n’ Roll e guitarra. 🤘🏻🎸",
+    "p": "Meu primeiro contato com programação foi em 2009, usando tecnologias como SQL Server 2000 e MySQL para criar, restaurar e gerenciar bancos de dados, além de desenvolver sites com PHP. Atualmente atuo como Desenvolvedor Full Stack, utilizando tecnologias modernas tanto no front-end quanto no back-end. Busco continuamente aprimorar meus conhecimentos, abraçar o desconhecido e evoluir todos os dias. Novos desafios são sempre bem-vindos. Adoro aprender novas tecnologias e resolver problemas. Apaixonado por café, meus discos de vinil, Rock ’n’ Roll e guitarra. 🤘🏻🎸",
     "h2": "Idiomas",
     "span1": "Inglês - Proficiência técnica básica",
     "span2": "PT-BR - Nativo",
