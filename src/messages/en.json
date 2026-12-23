@@ -259,7 +259,8 @@
         "overview": "Overview",
         "traffic": "Traffic",
         "security": "Security"
-      }
+      },
+      "newsletter": "Newsletter"
     }
   },
   "SignIn": {
@@ -866,6 +867,44 @@
         "errorUpdatePublish": "Failed to update publish status",
         "errorDelete": "Failed to delete course"
       }
+    },
+    "newsletter-admin": {
+      "title": "Newsletter",
+      "description": "Manage your newsletter subscribers.",
+      "searchPlaceholder": "Search by email...",
+      "searchButton": "Search",
+      "columns": "Columns",
+      "noResults": "No subscribers found.",
+      "pagination": {
+        "show": "Show {size}",
+        "previous": "Previous",
+        "next": "Next"
+      },
+      "table": {
+        "email": "Email",
+        "locale": "Language",
+        "status": "Status",
+        "createdAt": "Subscribed on",
+        "actions": "Actions"
+      },
+      "status": {
+        "all": "All",
+        "confirmed": "Confirmed",
+        "pending": "Pending",
+        "unsubscribed": "Unsubscribed"
+      },
+      "dialog": {
+        "cancel": "Cancel",
+        "confirm": "Confirm",
+        "unsubscribeTitle": "Unsubscribe",
+        "unsubscribeDescription": "{email} will stop receiving emails.",
+        "deleteTitle": "Delete subscriber",
+        "deleteDescription": "{email} will be permanently removed."
+      },
+      "toast": {
+        "success": "Done.",
+        "error": "Unable to complete the action."
+      }
     }
   },
   "AboutTeaser": {
@@ -911,6 +950,7 @@
     "confirmed": "Subscription confirmed. Thank you!",
     "invalid": "This confirmation link is invalid or has expired.",
     "emailrequired": "Please enter your email.",
-    "invalidemail": "Please enter a valid email address."
+    "invalidemail": "Please enter a valid email address.",
+    "unsubscribed": "You have been unsubscribed."
   }
 }

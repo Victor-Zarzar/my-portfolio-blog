@@ -19,7 +19,6 @@ export async function rateLimit({
 
     return { success: count <= limit };
   } catch (error) {
-    // Redis fora do ar não deve derrubar a inscrição; o captcha continua valendo
     Sentry.captureException(error);
     return { success: true };
   }

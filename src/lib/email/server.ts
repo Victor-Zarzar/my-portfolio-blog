@@ -18,6 +18,7 @@ export async function sendEmail({
   text,
   html,
   replyTo,
+  headers,
 }: SendEmailOptions) {
   return transporter.sendMail({
     from: env.SMTP_EMAIL,
@@ -26,5 +27,6 @@ export async function sendEmail({
     text,
     html,
     replyTo,
+    headers,
   });
 }

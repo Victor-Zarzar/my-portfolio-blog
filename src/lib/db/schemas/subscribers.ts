@@ -11,4 +11,5 @@ export const subscribers = pgTable("subscribers", {
   confirmSentAt: timestamp("confirm_sent_at"),
   confirmedAt: timestamp("confirmed_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  unsubscribedAt: timestamp("unsubscribed_at"),
 });

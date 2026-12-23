@@ -10,6 +10,7 @@ import {
   Home,
   LayoutDashboard,
   Mail,
+  Newspaper,
   Rss,
   StickyNotePlus,
   Tags,
@@ -98,6 +99,12 @@ export const adminNavigation: AdminNavItem[] = [
     labelKey: "nav.new-course",
     href: "/admin/courses/new",
     icon: <FilePlus2 className={iconClass} />,
+  },
+  {
+    id: "newsletter",
+    labelKey: "nav.newsletter",
+    href: "/admin/newsletter",
+    icon: <Newspaper className={iconClass} />,
   },
   {
     id: "analytics",

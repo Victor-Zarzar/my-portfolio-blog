@@ -10,6 +10,7 @@ export type SendEmailOptions = {
   text: string;
   html?: string;
   replyTo?: string;
+  headers?: Record<string, string>;
 };
 
 export type VerifyEmailPageProps = {

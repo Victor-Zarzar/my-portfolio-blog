@@ -110,3 +110,24 @@ export async function confirmSubscription(token: string) {
 
   return { locale: row.locale };
 }
+
+export async function findSubscriber(id: string) {
+  const [row] = await db
+    .select()
+    .from(subscribers)
+    .where(eq(subscribers.id, id))
+    .limit(1);
+
+  return row ?? null;
+}
+
+export async function unsubscribe(id: string) {
+  await db
+    .update(subscribers)
+    .set({
+      status: "unsubscribed",
+      unsubscribedAt: new Date(),
+      confirmTokenHash: null,
+    })
+    .where(and(eq(subscribers.id, id), ne(subscribers.status, "unsubscribed")));
+}

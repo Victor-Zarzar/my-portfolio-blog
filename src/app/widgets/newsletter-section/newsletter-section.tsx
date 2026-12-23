@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import NewsletterForm from "@/app/features/newsletter/newsletter-form";
 import FadeWrapper from "@/app/shared/wrapper/fade-wrapper";
+import NewsletterWrapper from "@/app/shared/wrapper/newsletter-wrapper";
 import NewsletterStatus from "./newsletter-status";
 
 export default async function NewsletterSection() {
@@ -16,7 +17,9 @@ export default async function NewsletterSection() {
       </FadeWrapper>
 
       <FadeWrapper>
-        <NewsletterForm />
+        <NewsletterWrapper>
+          <NewsletterForm />
+        </NewsletterWrapper>
       </FadeWrapper>
 
       <Suspense>

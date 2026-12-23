@@ -259,7 +259,8 @@
         "overview": "Resumen",
         "traffic": "Tráfico",
         "security": "Seguridad"
-      }
+      },
+      "newsletter": "Newsletter"
     }
   },
   "SignIn": {
@@ -866,6 +867,44 @@
         "errorUpdatePublish": "Error al actualizar el estado de publicación",
         "errorDelete": "Error al eliminar el curso"
       }
+    },
+    "newsletter-admin": {
+      "title": "Newsletter",
+      "description": "Gestiona los suscriptores de tu newsletter.",
+      "searchPlaceholder": "Buscar por correo...",
+      "searchButton": "Buscar",
+      "columns": "Columnas",
+      "noResults": "No se encontraron suscriptores.",
+      "pagination": {
+        "show": "Mostrar {size}",
+        "previous": "Anterior",
+        "next": "Siguiente"
+      },
+      "table": {
+        "email": "Correo",
+        "locale": "Idioma",
+        "status": "Estado",
+        "createdAt": "Suscrito el",
+        "actions": "Acciones"
+      },
+      "status": {
+        "all": "Todos",
+        "confirmed": "Confirmado",
+        "pending": "Pendiente",
+        "unsubscribed": "Cancelado"
+      },
+      "dialog": {
+        "cancel": "Volver",
+        "confirm": "Confirmar",
+        "unsubscribeTitle": "Cancelar suscripción",
+        "unsubscribeDescription": "{email} dejará de recibir los correos.",
+        "deleteTitle": "Eliminar suscriptor",
+        "deleteDescription": "{email} se eliminará de forma permanente."
+      },
+      "toast": {
+        "success": "Hecho.",
+        "error": "No se pudo completar la acción."
+      }
     }
   },
   "AboutTeaser": {
@@ -911,6 +950,7 @@
     "confirmed": "Suscripción confirmada. ¡Gracias!",
     "invalid": "Este enlace de confirmación no es válido o ha caducado.",
     "emailrequired": "Introduce tu correo electrónico.",
-    "invalidemail": "Introduce una dirección de correo válida."
+    "invalidemail": "Introduce una dirección de correo válida.",
+    "unsubscribed": "Suscripción cancelada."
   }
 }
