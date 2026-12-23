@@ -96,6 +96,24 @@
 - **GitHub Actions** - Continuous integration and deployment
 - **Argon2** - Standard secure password hashing
 - **Admin Dashboard** - Protected admin panel with post analytics charts ([Recharts](https://recharts.org/)), most-visited paths, a global visitors map ([react-simple-maps](https://www.react-simple-maps.io/)) and security settings
+- **Slack Error Alerts** - Sentry errors forwarded to a Slack channel, tagged with the project name. See [Slack Error Alerts](#slack-error-alerts)
+
+<h3 id="slack-error-alerts">Slack Error Alerts</h3>
+
+Errors captured by Sentry are also sent to Slack, so you can tell at a glance which project and environment they came from:
+
+`[my-portfolio-blog] Error on server (production)`
+
+- **Sources** - Server-side errors are sent directly from the Sentry `beforeSend` hook; browser errors go through `POST /api/error-report`
+- **Levels** - Only `error` and `fatal` events are forwarded
+- **Noise control** - Identical errors are deduplicated for 5 minutes, with a maximum of 10 messages per minute per instance
+- **Protection** - The report route checks the request origin, validates the payload with Zod and allows 5 requests per minute per IP
+- **Privacy** - Query strings and hashes are removed from the page URL
+
+| Variable            | Description                                                       |
+| ------------------- | ----------------------------------------------------------------- |
+| `SLACK_WEBHOOK_URL` | Slack Incoming Webhook URL. Alerts are skipped when it is not set |
+| `SENTRY_ORG`        | Sentry organization slug, used to add an "Open in Sentry" link    |
 
 ---
 
