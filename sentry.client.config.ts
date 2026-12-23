@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/nextjs";
 import { env } from "@/env/client";
+import { toErrorReport } from "@/lib/slack/error-report";
 
 if (process.env.NODE_ENV !== "test") {
   Sentry.init({
@@ -15,6 +16,20 @@ if (process.env.NODE_ENV !== "test") {
         blockAllMedia: false,
       }),
     ],
+    beforeSend(event, hint) {
+      const report = toErrorReport(event, hint);
+      if (report) {
+        fetch("/api/error-report", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(report),
+          keepalive: true,
+        }).catch(() => {
+          null;
+        });
+      }
+      return event;
+    },
   });
 }
 

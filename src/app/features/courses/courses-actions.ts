@@ -23,8 +23,7 @@ const courseSchema = z.object({
 type CourseInput = z.infer<typeof courseSchema>;
 
 export type ActionResult<T = void> =
-  | { success: true; data: T }
-  | { success: false; error: string };
+  { success: true; data: T } | { success: false; error: string };
 
 async function requireAdmin(): Promise<boolean> {
   const session = await getCurrentSession();

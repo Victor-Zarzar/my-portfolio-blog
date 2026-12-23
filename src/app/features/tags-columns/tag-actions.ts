@@ -15,8 +15,7 @@ const schema = z.object({
 });
 
 type ActionResult<T = void> =
-  | { success: true; data: T }
-  | { success: false; error: string };
+  { success: true; data: T } | { success: false; error: string };
 
 function revalidateTags() {
   revalidatePath("/[locale]/(admin)/admin/tags", "page");

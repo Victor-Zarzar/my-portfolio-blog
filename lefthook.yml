@@ -2,6 +2,7 @@ pre-commit:
   jobs:
     - name: check
       run: bun check:commit
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,json,jsonc,css}"
 
 pre-push:
   jobs:
