@@ -1,6 +1,8 @@
 import * as Sentry from "@sentry/nextjs";
 import { env as clientEnv } from "@/env/client";
 import { env as serverEnv } from "@/env/server";
+import { toErrorReport } from "@/lib/slack/error-report";
+import { notifySlackError } from "@/lib/slack/notify-error";
 
 if (serverEnv.NODE_ENV !== "test") {
   Sentry.init({
@@ -13,5 +15,12 @@ if (serverEnv.NODE_ENV !== "test") {
         levels: ["info", "warn", "error"],
       }),
     ],
+    async beforeSend(event, hint) {
+      const report = toErrorReport(event, hint);
+      if (report) {
+        await notifySlackError(report, "server");
+      }
+      return event;
+    },
   });
 }

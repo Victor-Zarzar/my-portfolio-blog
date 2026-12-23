@@ -73,10 +73,6 @@ export type AuthConfigUnderTest = {
 };
 
 export type SetupStep =
-  | "status"
-  | "password"
-  | "authenticator"
-  | "recovery"
-  | "completed";
+  "status" | "password" | "authenticator" | "recovery" | "completed";
 
 export type VerificationMode = "totp" | "recovery";
