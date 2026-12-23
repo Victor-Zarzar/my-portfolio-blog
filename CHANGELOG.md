@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0](https://github.com/Victor-Zarzar/my-portfolio-blog/compare/v1.7.0...v1.8.0) (2026-12-23)
+
+
+### Features
+
+* add new feat slack integration in sentrySDK/manual version and update deps. ([58f3437](https://github.com/Victor-Zarzar/my-portfolio-blog/commit/58f343753532732130d6b1c6e50ef72922dacc41))
+* add new feat slack integration in sentrySDK/manual version and update deps. ([d298b47](https://github.com/Victor-Zarzar/my-portfolio-blog/commit/d298b473d6d9ba17215f3dada5dbb20e4e6e22b9))
+
 ## [1.7.0](https://github.com/Victor-Zarzar/my-portfolio-blog/compare/v1.6.4...v1.7.0) (2026-10-06)
 
 ### Features
