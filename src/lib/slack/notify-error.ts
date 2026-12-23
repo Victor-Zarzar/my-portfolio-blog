@@ -1,3 +1,4 @@
+import { PROJECT_NAME } from "@/app/shared/config/app-config";
 import type { ErrorReport } from "@/app/shared/types/error/error";
 import { env } from "@/env/server";
 
@@ -48,7 +49,7 @@ export async function notifySlackError(
     return;
   }
 
-  const title = `Erro no ${source} (${env.NODE_ENV})`;
+  const title = `[${PROJECT_NAME}] Error on ${source} (${env.NODE_ENV})`;
   const details = [
     `*${escapeSlack(report.name)}:* ${escapeSlack(report.message)}`,
     report.url && `*URL:* ${escapeSlack(report.url)}`,
