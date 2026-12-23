@@ -911,6 +911,7 @@
     "confirmed": "Inscrição confirmada. Obrigado!",
     "invalid": "Este link de confirmação é inválido ou expirou.",
     "emailrequired": "Informe seu e-mail.",
-    "invalidemail": "Informe um endereço de e-mail válido."
+    "invalidemail": "Informe um endereço de e-mail válido.",
+    "unsubscribed": "Inscrição cancelada."
   }
 }

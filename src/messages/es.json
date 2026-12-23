@@ -911,6 +911,7 @@
     "confirmed": "Suscripción confirmada. ¡Gracias!",
     "invalid": "Este enlace de confirmación no es válido o ha caducado.",
     "emailrequired": "Introduce tu correo electrónico.",
-    "invalidemail": "Introduce una dirección de correo válida."
+    "invalidemail": "Introduce una dirección de correo válida.",
+    "unsubscribed": "Suscripción cancelada."
   }
 }

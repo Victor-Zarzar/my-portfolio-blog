@@ -911,6 +911,7 @@
     "confirmed": "Subscription confirmed. Thank you!",
     "invalid": "This confirmation link is invalid or has expired.",
     "emailrequired": "Please enter your email.",
-    "invalidemail": "Please enter a valid email address."
+    "invalidemail": "Please enter a valid email address.",
+    "unsubscribed": "You have been unsubscribed."
   }
 }
