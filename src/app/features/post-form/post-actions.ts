@@ -1,11 +1,14 @@
 "use server";
 
+import * as Sentry from "@sentry/nextjs";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/guard";
 import { db } from "@/lib/db";
 import { posts, postTags, postTranslations } from "@/lib/db/schemas/schema";
+import { notifyNewPost } from "@/lib/newsletter/notify-new-post";
 import { invalidatePostCache } from "@/lib/redis/cache";
 
 const LOCALES = ["pt", "en", "es"] as const;
@@ -266,12 +269,31 @@ export async function togglePublish(
 
     const existing = await db.query.posts.findFirst({
       where: eq(posts.id, id),
-      with: { translations: { columns: { locale: true, slug: true } } },
+      with: {
+        translations: {
+          columns: {
+            locale: true,
+            slug: true,
+            title: true,
+            description: true,
+          },
+        },
+      },
     });
 
     await invalidateSlugs(existing?.translations ?? []);
-
     revalidatePosts();
+
+    if (published && existing) {
+      after(() =>
+        notifyNewPost({
+          postId: String(id),
+          photo: existing.photo,
+          translations: existing.translations,
+        }).catch((error) => Sentry.captureException(error)),
+      );
+    }
+
     return { success: true, data: undefined };
   } catch {
     return { success: false, error: "Failed to update publish status" };

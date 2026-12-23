@@ -259,7 +259,8 @@
         "overview": "Visão geral",
         "traffic": "Tráfego",
         "security": "Segurança"
-      }
+      },
+      "newsletter": "Newsletter"
     }
   },
   "SignIn": {
@@ -865,6 +866,44 @@
         "deleted": "Curso excluído",
         "errorUpdatePublish": "Falha ao atualizar o status de publicação",
         "errorDelete": "Falha ao excluir o curso"
+      }
+    },
+    "newsletter-admin": {
+      "title": "Newsletter",
+      "description": "Gerencie os inscritos da sua newsletter.",
+      "searchPlaceholder": "Buscar por e-mail...",
+      "searchButton": "Buscar",
+      "columns": "Colunas",
+      "noResults": "Nenhum inscrito encontrado.",
+      "pagination": {
+        "show": "Mostrar {size}",
+        "previous": "Anterior",
+        "next": "Próximo"
+      },
+      "table": {
+        "email": "E-mail",
+        "locale": "Idioma",
+        "status": "Status",
+        "createdAt": "Inscrito em",
+        "actions": "Ações"
+      },
+      "status": {
+        "all": "Todos",
+        "confirmed": "Confirmado",
+        "pending": "Pendente",
+        "unsubscribed": "Cancelado"
+      },
+      "dialog": {
+        "cancel": "Voltar",
+        "confirm": "Confirmar",
+        "unsubscribeTitle": "Cancelar inscrição",
+        "unsubscribeDescription": "{email} deixará de receber os e-mails.",
+        "deleteTitle": "Excluir inscrito",
+        "deleteDescription": "{email} será removido permanentemente."
+      },
+      "toast": {
+        "success": "Feito.",
+        "error": "Não foi possível concluir a ação."
       }
     }
   },

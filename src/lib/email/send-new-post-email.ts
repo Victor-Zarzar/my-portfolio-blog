@@ -1,5 +1,6 @@
 import { sendEmail } from "@/lib/email/server";
 import { getUnsubscribeUrl } from "../newsletter/unsubscribe-url";
+import { emailLayout } from "./layout";
 
 const COPY = {
   pt: {
@@ -19,21 +20,17 @@ const COPY = {
   },
 } as const;
 
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
 export async function sendNewPostEmail({
   subscriber,
   title,
+  description,
+  image,
   postUrl,
 }: {
   subscriber: { id: string; email: string; locale: string };
   title: string;
+  description?: string;
+  image?: string;
   postUrl: string;
 }) {
   const c = COPY[subscriber.locale as keyof typeof COPY] ?? COPY.pt;
@@ -42,18 +39,24 @@ export async function sendNewPostEmail({
   await sendEmail({
     to: subscriber.email,
     subject: `${c.subject}: ${title}`,
-    text: [title, "", postUrl, "", `${c.unsubscribe}: ${unsubscribeUrl}`].join(
-      "\n",
-    ),
-    html: `
-      <div style="max-width:520px;margin:0 auto;padding:40px 16px;font-family:Arial,Helvetica,sans-serif;">
-        <h1 style="font-size:24px;color:#171717;">${escapeHtml(title)}</h1>
-        <a href="${postUrl}" style="display:inline-block;padding:12px 20px;background-color:#171717;color:#ffffff;text-decoration:none;border-radius:8px;">${c.button}</a>
-        <p style="margin-top:32px;font-size:13px;">
-          <a href="${unsubscribeUrl}" style="color:#737373;">${c.unsubscribe}</a>
-        </p>
-      </div>
-    `,
+    text: [
+      title,
+      "",
+      description ?? "",
+      "",
+      postUrl,
+      "",
+      `${c.unsubscribe}: ${unsubscribeUrl}`,
+    ].join("\n"),
+    html: emailLayout({
+      locale: subscriber.locale,
+      title,
+      body: description,
+      image,
+      button: c.button,
+      url: postUrl,
+      footer: `<a href="${unsubscribeUrl}" style="color:#737373;">${c.unsubscribe}</a>`,
+    }),
     headers: {
       "List-Unsubscribe": `<${unsubscribeUrl}>`,
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
