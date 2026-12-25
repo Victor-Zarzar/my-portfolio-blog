@@ -55,8 +55,12 @@ mock.module("@/lib/db/schemas/schema", () => ({
   postTags: {},
   postTranslations: {},
 }));
+mock.module("@/lib/notifications/safe-notification", () => ({
+  safeNotification: mock(async () => {
+    null;
+  }),
+}));
 
-// spyOn em vez de mock.module, para não afetar o notify-new-post.test.ts
 const notifyModule = await import("@/lib/newsletter/notify-new-post");
 const notifySpy = spyOn(notifyModule, "notifyNewPost").mockResolvedValue(
   undefined,

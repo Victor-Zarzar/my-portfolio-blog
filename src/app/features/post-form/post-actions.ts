@@ -9,6 +9,7 @@ import { requireAdmin } from "@/lib/auth/guard";
 import { db } from "@/lib/db";
 import { posts, postTags, postTranslations } from "@/lib/db/schemas/schema";
 import { notifyNewPost } from "@/lib/newsletter/notify-new-post";
+import { safeNotification } from "@/lib/notifications/safe-notification";
 import { invalidatePostCache } from "@/lib/redis/cache";
 
 const LOCALES = ["pt", "en", "es"] as const;
@@ -52,10 +53,12 @@ function revalidatePosts() {
   revalidatePath("/[locale]/(pages)/blog", "page");
 }
 
-function primarySlug(translations: SlugEntry[]): string | undefined {
+function primaryTranslation<T extends { locale: string }>(
+  translations: T[],
+): T | undefined {
   return (
     translations.find((t) => t.locale === PRIMARY_LOCALE) ?? translations[0]
-  )?.slug;
+  );
 }
 
 function isSlugConflict(err: unknown): boolean {
@@ -91,7 +94,7 @@ export async function createPost(
   }
 
   const { year, photo, translations, tagIds } = parsed.data;
-  const slug = primarySlug(translations);
+  const slug = primaryTranslation(translations)?.slug;
   if (!slug) {
     return { success: false, error: "Slug is required" };
   }
@@ -173,7 +176,9 @@ export async function updatePost(
       return { success: false, error: "Post not found" };
     }
 
-    const slug = translations ? primarySlug(translations) : undefined;
+    const slug = translations
+      ? primaryTranslation(translations)?.slug
+      : undefined;
 
     if (slug || year !== undefined || photo !== undefined) {
       await db
@@ -255,7 +260,7 @@ export async function togglePublish(
   id: number,
   published: boolean,
 ): Promise<ActionResult> {
-  await requireAdmin();
+  const { user } = await requireAdmin();
 
   try {
     await db
@@ -283,6 +288,16 @@ export async function togglePublish(
 
     await invalidateSlugs(existing?.translations ?? []);
     revalidatePosts();
+
+    if (existing) {
+      await safeNotification({
+        userId: user.id,
+        type: published ? "post.published" : "post.unpublished",
+        severity: published ? "success" : "info",
+        data: { title: primaryTranslation(existing.translations)?.title ?? "" },
+        href: "/admin/posts",
+      });
+    }
 
     if (published && existing) {
       after(() =>

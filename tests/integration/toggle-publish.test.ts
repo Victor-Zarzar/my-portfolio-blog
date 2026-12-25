@@ -36,6 +36,11 @@ mock.module("@/env/server", () => ({
 mock.module("@/lib/auth/guard", () => ({
   requireAdmin: async () => ({ user: { id: "admin" } }),
 }));
+mock.module("@/lib/notifications/safe-notification", () => ({
+  safeNotification: mock(async () => {
+    null;
+  }),
+}));
 mock.module("@/lib/redis/cache", () => ({
   cacheWithRedis: mock(async () => null),
   invalidatePostCache: mock(async () => {

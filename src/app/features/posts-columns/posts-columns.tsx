@@ -60,6 +60,7 @@ function PostRowActions({ post }: { post: PostRow }) {
       toast.success(
         post.isPublished ? t("toast.unpublished") : t("toast.published"),
       );
+      window.dispatchEvent(new Event("notifications:refresh"));
     });
   }
 

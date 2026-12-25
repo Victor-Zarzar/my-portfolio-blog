@@ -65,6 +65,7 @@ function CourseRowActions({ course }: { course: CourseRow }) {
       toast.success(
         course.isPublished ? t("toast.unpublished") : t("toast.published"),
       );
+      window.dispatchEvent(new Event("notifications:refresh"));
     });
   }
 

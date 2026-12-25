@@ -3,6 +3,9 @@ export type NotificationSeverity = "info" | "success" | "warning" | "error";
 export type NotificationType =
   | "post.published"
   | "post.unpublished"
+  | "course.published"
+  | "course.unpublished"
+  | "contact.received"
   | "contact.received"
   | "security.firewall_spike"
   | "security.two_factor_enabled"

@@ -795,6 +795,10 @@
           "published": "O post \"{title}\" foi publicado.",
           "unpublished": "O post \"{title}\" foi despublicado."
         },
+        "course": {
+          "published": "O curso \"{title}\" foi publicado.",
+          "unpublished": "O curso \"{title}\" foi despublicado."
+        },
         "contact": {
           "received": "Nova mensagem recebida de {name}."
         },

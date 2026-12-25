@@ -1,8 +1,9 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import { Bell } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NOTIFICATION_POLL_INTERVAL } from "@/app/shared/constants/notifications";
 import type { NotificationSnapshot } from "@/app/shared/types/notification/notification";
 import { Button } from "@/app/shared/ui/button";
@@ -24,29 +25,41 @@ export function AdminNotificationBell() {
   const [snapshot, setSnapshot] =
     useState<NotificationSnapshot>(initialSnapshot);
 
+  const hasFailed = useRef(false);
+
   const loadNotifications = useCallback(async () => {
     try {
       const response = await fetch("/api/admin/notifications", {
         cache: "no-store",
         redirect: "manual",
       });
-      if (!response.ok) {
+      if (response.type === "opaqueredirect" || response.status === 401) {
         return;
       }
-      const data = (await response.json()) as NotificationSnapshot;
-      setSnapshot(data);
-    } catch {
-      // Polling failure should not break the admin UI.
+      if (!response.ok) {
+        throw new Error(`Notifications request failed: ${response.status}`);
+      }
+      setSnapshot((await response.json()) as NotificationSnapshot);
+      hasFailed.current = false;
+    } catch (error) {
+      if (!hasFailed.current) {
+        hasFailed.current = true;
+        Sentry.captureException(error);
+      }
     }
   }, []);
 
   useEffect(() => {
     void loadNotifications();
-    const interval = window.setInterval(() => {
-      void loadNotifications();
-    }, NOTIFICATION_POLL_INTERVAL);
+    const reload = () => void loadNotifications();
+    const interval = window.setInterval(reload, NOTIFICATION_POLL_INTERVAL);
+    window.addEventListener("notifications:refresh", reload);
+    window.addEventListener("focus", reload);
+
     return () => {
       window.clearInterval(interval);
+      window.removeEventListener("notifications:refresh", reload);
+      window.removeEventListener("focus", reload);
     };
   }, [loadNotifications]);
 

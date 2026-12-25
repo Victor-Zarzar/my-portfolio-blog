@@ -1,11 +1,13 @@
 "use server";
 
-import { eq, sql } from "drizzle-orm";
+import * as Sentry from "@sentry/nextjs";
+import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getCurrentSession } from "@/lib/auth/get-session";
 import { db } from "@/lib/db";
 import { courses, courseTranslations } from "@/lib/db/schemas";
+import { safeNotification } from "@/lib/notifications/safe-notification";
 
 const translationSchema = z.object({
   locale: z.enum(["pt", "en", "es"]),
@@ -15,7 +17,11 @@ const translationSchema = z.object({
 const courseSchema = z.object({
   url: z.url("Enter a valid URL."),
   sortOrder: z.number().int().min(0),
-  completedAt: z.date().nullable(),
+  completedAt: z
+    .date("Completion date is required")
+    .refine((date) => date.getTime() <= Date.now(), {
+      message: "Date cannot be in the future",
+    }),
   isPublished: z.boolean(),
   translations: z.array(translationSchema).length(3),
 });
@@ -25,9 +31,9 @@ type CourseInput = z.infer<typeof courseSchema>;
 export type ActionResult<T = void> =
   { success: true; data: T } | { success: false; error: string };
 
-async function requireAdmin(): Promise<boolean> {
+async function requireAdmin(): Promise<string | null> {
   const session = await getCurrentSession();
-  return session?.user?.isAdmin === true;
+  return session?.user?.isAdmin === true ? session.user.id : null;
 }
 
 function revalidateCourses() {
@@ -42,11 +48,41 @@ function getErrorMessage(error: unknown): string {
   return "The operation could not be completed.";
 }
 
+async function notifyCourse(
+  userId: string,
+  courseId: number,
+  published: boolean,
+) {
+  try {
+    const [translation] = await db
+      .select({ title: courseTranslations.title })
+      .from(courseTranslations)
+      .where(
+        and(
+          eq(courseTranslations.courseId, courseId),
+          eq(courseTranslations.locale, "pt"),
+        ),
+      )
+      .limit(1);
+
+    await safeNotification({
+      userId,
+      type: published ? "course.published" : "course.unpublished",
+      severity: published ? "success" : "info",
+      data: { title: translation?.title ?? "" },
+      href: `/admin/courses/${courseId}`,
+    });
+  } catch (error) {
+    Sentry.captureException(error);
+  }
+}
+
 export async function createCourse(
   input: CourseInput,
 ): Promise<ActionResult<{ id: number }>> {
   try {
-    if (!(await requireAdmin())) {
+    const userId = await requireAdmin();
+    if (!userId) {
       return { success: false, error: "Unauthorized." };
     }
     const parsed = courseSchema.safeParse(input);
@@ -83,6 +119,9 @@ export async function createCourse(
       throw error;
     }
     revalidateCourses();
+    if (courseData.isPublished) {
+      await notifyCourse(userId, createdCourse.id, true);
+    }
     return { success: true, data: { id: createdCourse.id } };
   } catch (error) {
     console.error("[createCourse]", error);
@@ -95,7 +134,8 @@ export async function updateCourse(
   input: CourseInput,
 ): Promise<ActionResult> {
   try {
-    if (!(await requireAdmin())) {
+    const userId = await requireAdmin();
+    if (!userId) {
       return { success: false, error: "Unauthorized." };
     }
     if (!Number.isInteger(courseId) || courseId <= 0) {
@@ -107,7 +147,7 @@ export async function updateCourse(
     }
     const { translations, ...courseData } = parsed.data;
     const [existing] = await db
-      .select({ id: courses.id })
+      .select({ id: courses.id, isPublished: courses.isPublished })
       .from(courses)
       .where(eq(courses.id, courseId))
       .limit(1);
@@ -143,6 +183,9 @@ export async function updateCourse(
         }),
     ]);
     revalidateCourses();
+    if (existing.isPublished !== courseData.isPublished) {
+      await notifyCourse(userId, courseId, courseData.isPublished);
+    }
     return { success: true, data: undefined };
   } catch (error) {
     console.error("[updateCourse]", error);
@@ -178,7 +221,8 @@ export async function toggleCoursePublish(
   isPublished: boolean,
 ): Promise<ActionResult> {
   try {
-    if (!(await requireAdmin())) {
+    const userId = await requireAdmin();
+    if (!userId) {
       return { success: false, error: "Unauthorized." };
     }
     if (
@@ -200,6 +244,7 @@ export async function toggleCoursePublish(
       return { success: false, error: "Course not found." };
     }
     revalidateCourses();
+    await notifyCourse(userId, courseId, isPublished);
     return { success: true, data: undefined };
   } catch (error) {
     console.error("[toggleCoursePublish]", error);

@@ -10,6 +10,9 @@ export const notificationTranslationKeys = {
   "post.published": "events.post.published",
   "post.unpublished": "events.post.unpublished",
 
+  "course.published": "events.course.published",
+  "course.unpublished": "events.course.unpublished",
+
   "contact.received": "events.contact.received",
 
   "security.firewall_spike": "events.security.firewallSpike",

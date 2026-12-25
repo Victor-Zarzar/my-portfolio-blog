@@ -31,9 +31,12 @@ const translationSchema = z.object({
 const formSchema = z.object({
   url: z.url("Invalid URL"),
   sortOrder: z.number().int().min(0),
-  completedAt: z.string().refine((value) => !value || value <= todayISO(), {
-    message: "Date cannot be in the future",
-  }),
+  completedAt: z
+    .string()
+    .min(1, "Required")
+    .refine((value) => value <= todayISO(), {
+      message: "Date cannot be in the future",
+    }),
   isPublished: z.boolean(),
   translations: z.array(translationSchema).length(3),
 });
@@ -77,9 +80,7 @@ export function CoursesForm({ courseId, defaultValues }: CourseFormProps) {
       try {
         const payload = {
           ...values,
-          completedAt: values.completedAt
-            ? new Date(`${values.completedAt}T00:00:00.000Z`)
-            : null,
+          completedAt: new Date(`${values.completedAt}T00:00:00.000Z`),
         };
         const result = isEditing
           ? await updateCourse(courseId, payload)
