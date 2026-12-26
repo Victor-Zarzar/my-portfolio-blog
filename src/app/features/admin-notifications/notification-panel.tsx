@@ -138,7 +138,7 @@ export function NotificationPanel({
         <>
           <Separator />
           <Button variant="ghost" className="m-2" asChild>
-            <Link href="/admin/notifications" onClick={onNavigate}>
+            <Link href="/admin/settings/notifications" onClick={onNavigate}>
               {t("viewAll")}
             </Link>
           </Button>

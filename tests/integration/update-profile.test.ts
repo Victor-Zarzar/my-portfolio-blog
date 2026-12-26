@@ -36,9 +36,19 @@ const deleteAvatarSpy = mock(async (_userId: string) => undefined);
 
 const revalidatePathSpy = mock((_path: string) => undefined);
 
+const safeNotificationSpy = mock(async (_input: unknown) => {
+  null;
+});
+
 const requestHeaders = new Headers({
   cookie: "better-auth.session_token=test-session",
 });
+
+const profileUpdatedNotification = {
+  userId: "user-123",
+  type: "account.profile_updated",
+  severity: "success",
+};
 
 mock.module("next/headers", () => ({
   headers: mock(async () => requestHeaders),
@@ -62,6 +72,10 @@ mock.module("@/lib/cloudinary/upload-avatar", () => ({
   deleteAvatar: deleteAvatarSpy,
 }));
 
+mock.module("@/lib/notifications/safe-notification", () => ({
+  safeNotification: safeNotificationSpy,
+}));
+
 const { updateProfileAction } = await import(
   "@/app/features/profile/update-profile"
 );
@@ -73,6 +87,7 @@ describe("updateProfileAction", () => {
     uploadAvatarSpy.mockClear();
     deleteAvatarSpy.mockClear();
     revalidatePathSpy.mockClear();
+    safeNotificationSpy.mockClear();
   });
 
   it("should update profile with a new avatar", async () => {
@@ -103,6 +118,9 @@ describe("updateProfileAction", () => {
     });
 
     expect(revalidatePathSpy).toHaveBeenCalledWith("/admin/profile");
+    expect(safeNotificationSpy).toHaveBeenCalledWith(
+      profileUpdatedNotification,
+    );
 
     expect(result).toEqual({
       success: true,
@@ -135,6 +153,9 @@ describe("updateProfileAction", () => {
       headers: requestHeaders,
     });
 
+    expect(safeNotificationSpy).toHaveBeenCalledWith(
+      profileUpdatedNotification,
+    );
     expect(result.image).toBeNull();
   });
 
@@ -156,6 +177,9 @@ describe("updateProfileAction", () => {
       headers: requestHeaders,
     });
 
+    expect(safeNotificationSpy).toHaveBeenCalledWith(
+      profileUpdatedNotification,
+    );
     expect(result.image).toBe(
       "https://res.cloudinary.com/victorzarzar/image/upload/avatars/user-123.webp",
     );
@@ -179,6 +203,7 @@ describe("updateProfileAction", () => {
     expect(uploadAvatarSpy).not.toHaveBeenCalled();
     expect(updateUserSpy).not.toHaveBeenCalled();
     expect(revalidatePathSpy).not.toHaveBeenCalled();
+    expect(safeNotificationSpy).not.toHaveBeenCalled();
   });
 
   it("should reject an image larger than 5 MB", async () => {
@@ -201,6 +226,7 @@ describe("updateProfileAction", () => {
     expect(uploadAvatarSpy).not.toHaveBeenCalled();
     expect(updateUserSpy).not.toHaveBeenCalled();
     expect(revalidatePathSpy).not.toHaveBeenCalled();
+    expect(safeNotificationSpy).not.toHaveBeenCalled();
   });
 
   it("should reject unauthenticated requests", async () => {
@@ -219,5 +245,6 @@ describe("updateProfileAction", () => {
     expect(deleteAvatarSpy).not.toHaveBeenCalled();
     expect(updateUserSpy).not.toHaveBeenCalled();
     expect(revalidatePathSpy).not.toHaveBeenCalled();
+    expect(safeNotificationSpy).not.toHaveBeenCalled();
   });
 });

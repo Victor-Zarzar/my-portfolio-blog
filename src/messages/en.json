@@ -795,6 +795,13 @@
           "published": "Post \"{title}\" was published.",
           "unpublished": "Post \"{title}\" was unpublished."
         },
+        "account": {
+          "profileUpdated": "Your profile was updated."
+        },
+        "course": {
+          "published": "Course \"{title}\" was published.",
+          "unpublished": "Course \"{title}\" was unpublished."
+        },
         "contact": {
           "received": "New message received from {name}."
         },

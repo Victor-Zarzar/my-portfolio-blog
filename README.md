@@ -1,5 +1,5 @@
 <h1 align="center" id="header">
-    My Portfolio (Back for Front application)
+    My Portfolio blog (Back for Front application)
 </h1>
 
 <p align="center">
@@ -26,6 +26,7 @@
 <h2 id="table-of-contents">Table of Contents</h2>
 
 - [Admin Dashboard](#admin-dashboard)
+- [Notifications](#notifications)
 - [Tech Stack](#stack)
 - [Prerequisites](#prerequisites)
 - [Installation & Setup](#installation)
@@ -76,10 +77,10 @@
 - **Drizzle ORM + Drizzle Kit** - Database schema management and migrations
 - **Better Auth** - Authentication with session management, secure credential handling, password reset and email verification
 - **Two Factor Auth (2FA)** - TOTP-based 2FA via Better Auth. Users can enable or disable it in the profile settings panel, with a QR code setup flow ([react-qr-code](https://github.com/rosskhanas/react-qr-code)) and backup codes support
-- **Admin Dashboard** - Protected admin panel with post analytics charts, most-visited paths, a global visitors map ([react-simple-maps](https://www.react-simple-maps.io/)) and security settings
+- **Admin Dashboard** - Protected admin panel with post analytics charts ([Recharts](https://recharts.org/)), most-visited paths, a global visitors map ([react-simple-maps](https://www.react-simple-maps.io/)) and security settings
+- **In-app Notifications** - Notification bell and history page in the admin dashboard. See [Notifications](#notifications)
 - **Profile Settings** - Per-user preferences for theme (light/dark), language (EN / PT-BR / ES), password change and 2FA management
 - **TanStack Table** - Headless, type-safe tables for dashboard data (posts, traffic, sessions)
-- **T3 Env + Zod** - Type-safe, validated environment variables split into `src/env/client.ts` and `src/env/server.ts`
 - **Google reCAPTCHA v3** - Invisible bot protection via react-google-recaptcha-v3
 - **Redis** - In-memory cache layer for session storage and performance optimization
 - **Zod & React Hook Form** - Form validation and management
@@ -95,7 +96,6 @@
 - **Sentry** - Error tracking and performance monitoring
 - **GitHub Actions** - Continuous integration and deployment
 - **Argon2** - Standard secure password hashing
-- **Admin Dashboard** - Protected admin panel with post analytics charts ([Recharts](https://recharts.org/)), most-visited paths, a global visitors map ([react-simple-maps](https://www.react-simple-maps.io/)) and security settings
 - **Slack Error Alerts** - Sentry errors forwarded to a Slack channel, tagged with the project name. See [Slack Error Alerts](#slack-error-alerts)
 
 <h3 id="slack-error-alerts">Slack Error Alerts</h3>
@@ -175,8 +175,6 @@ import { env } from "@/env/client";
 // Server Components, Route Handlers, Server Actions
 import { env } from "@/env/server";
 ```
-
-Then edit `.env` with your actual values. The `.env-example` file contains detailed comments explaining each variable and how to obtain the necessary credentials.
 
 **Key configurations needed:**
 
@@ -450,6 +448,38 @@ The admin dashboard is a protected area, available only to authenticated users (
 
 ---
 
+<h2 id="notifications">Notifications</h2>
+
+The admin dashboard has its own in-app notification center, independent from the [Slack Error Alerts](#slack-error-alerts). Notifications are stored per user in the `notification` table (PostgreSQL).
+
+- **Bell** - Shows the unread count and the latest notifications in a popover
+- **History** - All notifications are listed at `/admin/notifications`
+- **Read state** - Mark a single notification or all of them as read
+- **Updates** - The bell polls `GET /api/admin/notifications` every 30 seconds and refreshes right after publishing actions
+- **Severity** - `info`, `success`, `warning` or `error`, each with its own icon and color
+- **i18n** - Messages are translated at render time (EN / PT-BR / ES)
+
+### Events
+
+| Type                                                           | Description                        |
+| -------------------------------------------------------------- | ---------------------------------- |
+| `post.published` / `post.unpublished`                          | Post visibility changed            |
+| `course.published` / `course.unpublished`                      | Course visibility changed          |
+| `contact.received`                                             | New contact message                |
+| `security.firewall_spike`                                      | Spike of requests blocked          |
+| `security.two_factor_enabled` / `security.two_factor_disabled` | 2FA status changed                 |
+| `security.password_changed`                                    | Account password changed           |
+| `integration.vercel_error` / `integration.cloudinary_error`    | Failure in an external integration |
+
+### Adding a new event
+
+1. Add the type to `NotificationType`
+2. Map it in `notificationTranslationKeys` (`shared/constants/notifications.ts`)
+3. Add the message to `dashboard.notifications.events` in the three locale files
+4. Call `safeNotification()` from the server action. A notification failure is reported to Sentry and does not break the action
+
+---
+
 <h2 id="screenshots">Screenshots</h2>
 
 <p align="center">
@@ -457,23 +487,27 @@ The admin dashboard is a protected area, available only to authenticated users (
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1794132686/Screenshot_2026-11-08_at_06.50.43_buujpy.png" width="1000" height="600" alt="landing page">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203056/Screenshot_2026-12-25_at_09.40.42_Easy-Resize.com_clj3ul.jpg" width="1000" height="600" alt="landing page">
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1794132687/Screenshot_2026-11-08_at_07.00.49_yxnonk.png" width="1000" height="600" alt="dashboard">s
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1794132687/Screenshot_2026-11-08_at_07.00.49_yxnonk.png" width="1000" height="600" alt="dashboard">
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1794132686/Screenshot_2026-11-08_at_07.01.37_nkohnp.png" width="1000" height="600" alt="dashboard">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203057/Screenshot_2026-12-25_at_09.40.25_Easy-Resize.com_q9x04g.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1794132686/Screenshot_2026-11-08_at_07.00.55_tyoh8x.png" width="1000" height="600" alt="dashboard">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203057/Screenshot_2026-12-25_at_09.40.19_Easy-Resize.com_ler18v.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1794132686/Screenshot_2026-11-08_at_07.00.37_oafewy.png" width="1000" height="600" alt="dashboard">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203056/Screenshot_2026-12-25_at_09.45.54_Easy-Resize.com_zaac0p.jpg" width="1000" height="600" alt="dashboard">
+</p>
+
+<p align="center">
+    <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203526/Screenshot_2026-12-25_at_09.40.03_Easy-Resize.com_roh6rz.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 ---

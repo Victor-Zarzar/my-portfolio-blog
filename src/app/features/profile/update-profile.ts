@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { auth } from "@/lib/auth/auth";
 import { deleteAvatar, uploadAvatar } from "@/lib/cloudinary/upload-avatar";
+import { safeNotification } from "@/lib/notifications/safe-notification";
 
 const profileSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters long."),
@@ -59,6 +60,12 @@ export async function updateProfileAction(formData: FormData) {
       ...(imageUrl !== undefined ? { image: imageUrl } : {}),
     },
     headers: requestHeaders,
+  });
+
+  await safeNotification({
+    userId: session.user.id,
+    type: "account.profile_updated",
+    severity: "success",
   });
 
   revalidatePath("/admin/profile");

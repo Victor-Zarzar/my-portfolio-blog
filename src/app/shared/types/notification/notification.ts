@@ -3,11 +3,15 @@ export type NotificationSeverity = "info" | "success" | "warning" | "error";
 export type NotificationType =
   | "post.published"
   | "post.unpublished"
+  | "course.published"
+  | "course.unpublished"
+  | "contact.received"
   | "contact.received"
   | "security.firewall_spike"
   | "security.two_factor_enabled"
   | "security.two_factor_disabled"
   | "security.password_changed"
+  | "account.profile_updated"
   | "integration.vercel_error"
   | "integration.cloudinary_error";
 

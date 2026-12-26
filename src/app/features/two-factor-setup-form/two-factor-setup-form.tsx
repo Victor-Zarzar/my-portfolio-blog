@@ -36,6 +36,7 @@ import {
   InputOTPSlot,
 } from "@/app/shared/ui/input-otp";
 import { authClient } from "@/lib/auth/auth-client";
+import { notifyTwoFactor } from "./two-factor-notifications";
 
 export function TwoFactorSetupForm({
   twoFactorEnabled,
@@ -90,6 +91,7 @@ export function TwoFactorSetupForm({
           return;
         }
       }
+      await sendTwoFactorNotification(false);
       const { data, error } = await authClient.twoFactor.enable({
         password: values.password,
         method: "totp",
@@ -118,6 +120,15 @@ export function TwoFactorSetupForm({
     }
   }
 
+  async function sendTwoFactorNotification(enabled: boolean) {
+    try {
+      await notifyTwoFactor(enabled);
+      window.dispatchEvent(new Event("notifications:refresh"));
+    } catch (error) {
+      Sentry.captureException(error);
+    }
+  }
+
   async function verifyAuthenticator(values: z.infer<typeof totpSchema>) {
     try {
       const { error } = await authClient.twoFactor.verifyTotp({
@@ -134,6 +145,7 @@ export function TwoFactorSetupForm({
       }
       setStep("recovery");
       toast.success(t("success.authenticatorConfigured"));
+      await sendTwoFactorNotification(true);
     } catch (error) {
       Sentry.captureException(error);
       toast.error(t("errors.unexpectedVerification"));
