@@ -11,6 +11,7 @@ export type NotificationType =
   | "security.two_factor_enabled"
   | "security.two_factor_disabled"
   | "security.password_changed"
+  | "account.profile_updated"
   | "integration.vercel_error"
   | "integration.cloudinary_error";
 

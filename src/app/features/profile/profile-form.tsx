@@ -85,6 +85,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
       setImage(result.image);
       setImageFile(null);
       toast.success(t("profileUpdated"));
+      window.dispatchEvent(new Event("notifications:refresh")); // nova
       router.refresh();
     } else {
       toast.error(t("profileUpdatedError"));

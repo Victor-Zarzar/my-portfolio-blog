@@ -19,6 +19,7 @@ export const notificationTranslationKeys = {
   "security.two_factor_enabled": "events.security.twoFactorEnabled",
   "security.two_factor_disabled": "events.security.twoFactorDisabled",
   "security.password_changed": "events.security.passwordChanged",
+  "account.profile_updated": "events.account.profileUpdated",
 
   "integration.vercel_error": "events.integration.vercelError",
   "integration.cloudinary_error": "events.integration.cloudinaryError",

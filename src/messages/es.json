@@ -795,6 +795,9 @@
           "published": "El post \"{title}\" fue publicado.",
           "unpublished": "El post \"{title}\" fue despublicado."
         },
+        "account": {
+          "profileUpdated": "Tu perfil se ha actualizado."
+        },
         "course": {
           "published": "El curso \"{title}\" fue publicado.",
           "unpublished": "El curso \"{title}\" fue despublicado."

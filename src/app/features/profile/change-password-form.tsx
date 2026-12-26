@@ -18,6 +18,7 @@ import {
 } from "@/app/shared/ui/form";
 import { Input } from "@/app/shared/ui/input";
 import { authClient } from "@/lib/auth/auth-client";
+import { notifyPasswordChanged } from "./change-notification-password";
 
 export function ChangePasswordForm() {
   const t = useTranslations("dashboard.profile.password");
@@ -57,6 +58,8 @@ export function ChangePasswordForm() {
       }
       toast.success(t("success"));
       form.reset();
+      await notifyPasswordChanged();
+      window.dispatchEvent(new Event("notifications:refresh"));
     } catch {
       toast.error(t("error"));
     }

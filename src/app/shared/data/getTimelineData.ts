@@ -15,8 +15,10 @@ export function getTimelineData({ t }: GetTimelineDataParams): Experience[] {
       description: t("freelance-1.description"),
       local: t("freelance-1.local"),
       tags: [
-        "Flutter",
-        "Dart",
+        "React Native",
+        "Expo",
+        "NextJS",
+        "Tanstack",
         "React",
         "TypeScript",
         "Python",
