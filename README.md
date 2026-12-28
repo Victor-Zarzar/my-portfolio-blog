@@ -490,7 +490,9 @@ The admin dashboard has its own in-app notification center, independent from the
 | `security.firewall_spike`                                      | Spike of requests blocked          |
 | `security.two_factor_enabled` / `security.two_factor_disabled` | 2FA status changed                 |
 | `security.password_changed`                                    | Account password changed           |
+| `account.profile_updated`                                      | Account profile updated            |
 | `integration.vercel_error` / `integration.cloudinary_error`    | Failure in an external integration |
+| `newsletter.subscribed` / `newsletter.unsubscribed`            | Newsletter subscription changed    |
 
 ### Adding a new event
 
@@ -508,27 +510,27 @@ The admin dashboard has its own in-app notification center, independent from the
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203056/Screenshot_2026-12-25_at_09.40.42_Easy-Resize.com_clj3ul.jpg" width="1000" height="600" alt="landing page">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798487602/Screenshot_2026-12-28_at_16.52.09_Easy-Resize.com_gwdwca.jpg" width="1000" height="600" alt="landing page">
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798448086/Screenshot_2026-12-28_at_05.52.46_Easy-Resize.com_bjrxkr.jpg" width="1000" height="600" alt="dashboard">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798487604/Screenshot_2026-12-28_at_14.05.00_Easy-Resize.com_tubpbo.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203057/Screenshot_2026-12-25_at_09.40.25_Easy-Resize.com_q9x04g.jpg" width="1000" height="600" alt="dashboard">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798487603/Screenshot_2026-12-28_at_14.05.58_Easy-Resize.com_iizcct.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203057/Screenshot_2026-12-25_at_09.40.19_Easy-Resize.com_ler18v.jpg" width="1000" height="600" alt="dashboard">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798487603/Screenshot_2026-12-28_at_14.06.11_Easy-Resize.com_w1cqca.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203056/Screenshot_2026-12-25_at_09.45.54_Easy-Resize.com_zaac0p.jpg" width="1000" height="600" alt="dashboard">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798487602/Screenshot_2026-12-28_at_14.06.26_Easy-Resize.com_nd1ufl.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 <p align="center">
-    <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798203526/Screenshot_2026-12-25_at_09.40.03_Easy-Resize.com_roh6rz.jpg" width="1000" height="600" alt="dashboard">
+    <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798487602/Screenshot_2026-12-28_at_14.06.21_Easy-Resize.com_amkacb.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 ---

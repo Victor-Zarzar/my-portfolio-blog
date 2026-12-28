@@ -9,6 +9,7 @@ import {
   TERMINAL,
   TERMINAL_PROMPT,
 } from "@/app/shared/config/app-config";
+import { sortByDate } from "@/app/shared/helpers/sort-by-date";
 import type { TerminalCoursesProps } from "@/app/shared/types/get-data/get-data";
 import { Card } from "@/app/shared/ui/card";
 import BunIcon from "@/app/shared/ui/icons/bun";
@@ -31,6 +32,8 @@ export default function TerminalCourses({ courses }: TerminalCoursesProps) {
       timeZone: "UTC",
     }).format(new Date(value));
   }
+
+  const sortedCourses = sortByDate(courses, (course) => course.completedAt);
 
   return (
     <main className="courses">
@@ -86,7 +89,7 @@ export default function TerminalCourses({ courses }: TerminalCoursesProps) {
 
           <div className="px-4 py-3">
             <ul className="space-y-1 text-xs md:text-base">
-              {courses.map((course, index) => {
+              {sortedCourses.map((course, index) => {
                 const completedAt = formatDate(course.completedAt);
                 return (
                   <li

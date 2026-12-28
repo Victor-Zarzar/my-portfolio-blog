@@ -795,6 +795,10 @@
           "published": "O post \"{title}\" foi publicado.",
           "unpublished": "O post \"{title}\" foi despublicado."
         },
+        "newsletter": {
+          "subscribed": "{email} se inscreveu na newsletter.",
+          "unsubscribed": "{email} cancelou a inscrição."
+        },
         "account": {
           "profileUpdated": "Seu perfil foi atualizado."
         },

@@ -795,6 +795,10 @@
           "published": "Post \"{title}\" was published.",
           "unpublished": "Post \"{title}\" was unpublished."
         },
+        "newsletter": {
+          "subscribed": "{email} subscribed to the newsletter.",
+          "unsubscribed": "{email} unsubscribed."
+        },
         "account": {
           "profileUpdated": "Your profile was updated."
         },
