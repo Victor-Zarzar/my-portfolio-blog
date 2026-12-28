@@ -115,6 +115,18 @@ Errors captured by Sentry are also sent to Slack, so you can tell at a glance wh
 | `SLACK_WEBHOOK_URL` | Slack Incoming Webhook URL. Alerts are skipped when it is not set |
 | `SENTRY_ORG`        | Sentry organization slug, used to add an "Open in Sentry" link    |
 
+Example alert:
+
+```text
+[my-portfolio-blog] Error on server (production)
+
+Error: Example error message
+Open in Sentry
+
+Error: Example error message
+    at handler (/var/task/.next/server/chunks/ssr/example.js:1:100)
+```
+
 ---
 
 <h2 id="prerequisites">Prerequisites</h2>
@@ -491,7 +503,7 @@ The admin dashboard has its own in-app notification center, independent from the
 </p>
 
 <p align="center">
-  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1794132687/Screenshot_2026-11-08_at_07.00.49_yxnonk.png" width="1000" height="600" alt="dashboard">
+  <img src="https://res.cloudinary.com/drdpurgob/image/upload/v1798448086/Screenshot_2026-12-28_at_05.52.46_Easy-Resize.com_bjrxkr.jpg" width="1000" height="600" alt="dashboard">
 </p>
 
 <p align="center">
