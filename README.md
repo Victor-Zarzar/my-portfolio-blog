@@ -25,15 +25,17 @@
 
 <h2 id="table-of-contents">Table of Contents</h2>
 
-- [Admin Dashboard](#admin-dashboard)
-- [Notifications](#notifications)
 - [Tech Stack](#stack)
+- [Slack Error Alerts](#slack-error-alerts)
+- [Slack Contact Notifications](#slack-contact-notifications)
 - [Prerequisites](#prerequisites)
 - [Installation & Setup](#installation)
-- [Database](#database)
 - [Neon Branch Strategy](#neon-branch-strategy)
-- [Usage](#usage)
 - [Testing](#testing)
+- [Database](#database)
+- [Usage](#usage)
+- [Admin Dashboard](#admin-dashboard)
+- [Notifications](#notifications)
 - [Screenshots](#screenshots)
 - [Deployment](#deployment)
 - [Contributing](#contributing)
@@ -88,7 +90,6 @@
 - **Dark Mode** - Theme switching with Next Themes
 - **i18n** - Multi-language support (EN / PT-BR / ES) via Next Intl
 - **Nodemailer** - Email functionality
-- **WebHook Slack** - Slack notifications
 - **Sanitize HTML** - XSS protection for user inputs
 - **Rate Limiter Flexible** - API endpoint rate limiting and DDoS protection
 - **Vercel Analytics** - Performance monitoring
@@ -97,12 +98,11 @@
 - **GitHub Actions** - Continuous integration and deployment
 - **Argon2** - Standard secure password hashing
 - **Slack Error Alerts** - Sentry errors forwarded to a Slack channel, tagged with the project name. See [Slack Error Alerts](#slack-error-alerts)
+- **Slack Contact Notifications** - Contact form messages sent to a dedicated Slack channel. See [Slack Contact Notifications](#slack-contact-notifications)
 
 <h3 id="slack-error-alerts">Slack Error Alerts</h3>
 
-Errors captured by Sentry are also sent to Slack, so you can tell at a glance which project and environment they came from:
-
-`[my-portfolio-blog] Error on server (production)`
+Errors captured by Sentry are also sent to Slack, so you can tell at a glance which project and environment they came from.
 
 - **Sources** - Server-side errors are sent directly from the Sentry `beforeSend` hook; browser errors go through `POST /api/error-report`
 - **Levels** - Only `error` and `fatal` events are forwarded
@@ -126,6 +126,16 @@ Open in Sentry
 Error: Example error message
     at handler (/var/task/.next/server/chunks/ssr/example.js:1:100)
 ```
+
+<h3 id="slack-contact-notifications">Slack Contact Notifications</h3>
+
+New contact form messages are sent to a dedicated Slack channel, kept separate from error alerts.
+
+| Variable                    | Description                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------ |
+| `SLACK_CONTACT_WEBHOOK_URL` | Incoming Webhook URL for the contact channel. Notifications are skipped when it is not set |
+
+> Messages contain personal data (name and email), so keep this channel private.
 
 ---
 
@@ -194,7 +204,8 @@ import { env } from "@/env/server";
 - **Sentry**: DSN and authentication token from your [Sentry project](https://sentry.io/)
 - **Database**: Neon PostgreSQL connection string from [Neon Console](https://neon.tech/)
 - **Website URL**: Your production domain or `http://localhost:3000` for development
-- **Redis URL**: Your production domain or `redis://localhost:6379` for development
+- **Redis URL**: Your production Redis instance or `redis://localhost:6379` for development
+- **Slack** (optional): Incoming Webhook URLs for [error alerts](#slack-error-alerts) and [contact notifications](#slack-contact-notifications)
 
 > **Important:** Never commit your `.env` file to version control. It's already in `.gitignore`.
 
@@ -223,6 +234,27 @@ make run  # Starts Redis + builds image + runs container
 make generate
 make migrate
 ```
+
+### 5. Code Quality Check
+
+Before starting development, run the linter to ensure code quality (bunx biome check):
+
+```bash
+bun run lint              # Check for issues
+bun run lint:fix          # Format errors code
+bun run format            # Format code
+```
+
+### 6. Git Hooks with Lefthook
+
+This project uses **Lefthook** to automatically run quality checks before commits and pushes, keeping the local development workflow consistent and preventing broken code from being pushed.
+
+The hooks are configured in `lefthook.yml`:
+
+- **Pre-commit** — runs type checking, linting, unit tests, and integration tests.
+- **Pre-push** — runs the full E2E test suite inside an isolated Docker container, ensuring consistent results across operating systems.
+
+Hooks are installed automatically with the project dependencies and run as part of the normal Git workflow. No manual test command is required before committing or pushing.
 
 ---
 
@@ -321,29 +353,6 @@ bun run test:e2e
 > results may vary between machines. Use `make test-e2e` for reproducible runs.
 
 Add your tests in the `tests/` directory or colocate them with your components.
-
----
-
-### 5. Code Quality Check
-
-Before starting development, run the linter to ensure code quality (bunx biome check):
-
-```bash
-bun run lint              # Check for issues
-bun run lint:fix          # Format errors code
-bun run format            # Format code
-```
-
-### 6. Git Hooks with Lefthook
-
-This project uses **Lefthook** to automatically run quality checks before commits and pushes, keeping the local development workflow consistent and preventing broken code from being pushed.
-
-The hooks are configured in `lefthook.yml`:
-
-- **Pre-commit** — runs type checking, linting, unit tests, and integration tests.
-- **Pre-push** — runs the full E2E test suite inside an isolated Docker container, ensuring consistent results across operating systems.
-
-Hooks are installed automatically with the project dependencies and run as part of the normal Git workflow. No manual test command is required before committing or pushing.
 
 ---
 
@@ -530,7 +539,7 @@ The admin dashboard has its own in-app notification center, independent from the
 
 The application is deployed on Vercel for production use, with Neon PostgreSQL as the database backend.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Victor-Zarzar/my-portfolio)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Victor-Zarzar/my-portfolio-blog)
 
 **Important:** Don't forget to add all environment variables from `.env-example` to your Vercel project settings, including your Neon database connection string.
 
@@ -540,7 +549,7 @@ Prefer to host on your own server? I wrote a step-by-step guide covering how to 
 [Deploy Next.js with Docker on a VPS](https://www.victorzarzar.com.br/blog/deploy-nextjs-docker-vps)
 
 - **CI/CD Pipeline** - `.github/workflows/` with `ci.yaml`, `codeql-analysis.yaml`, `e2e.yaml`, `integration.yaml` and `release.yaml` for automated checks, security analysis, end-to-end tests and releases
-- **Dependabot** - Monthly dependency updates for GitHub Actions and Pub packages
+- **Dependabot** - Monthly automated dependency updates
 
 ---
 
@@ -552,7 +561,7 @@ Prefer to host on your own server? I wrote a step-by-step guide covering how to 
 4. Push to the branch
 5. Open a Pull Request
 
-Report issues at: https://github.com/Victor-Zarzar/my-portoflio/issues
+Report issues at: https://github.com/Victor-Zarzar/my-portfolio-blog/issues
 
 ---
 
@@ -566,6 +575,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 Victor Zarzar - [@Victor-Zarzar](https://github.com/Victor-Zarzar)
 
-Project Link: [https://github.com/Victor-Zarzar/my-portoflio](https://github.com/Victor-Zarzar/my-portoflio)
+Project Link: [https://github.com/Victor-Zarzar/my-portfolio-blog](https://github.com/Victor-Zarzar/my-portfolio-blog)
 
 ---

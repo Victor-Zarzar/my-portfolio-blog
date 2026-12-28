@@ -12,6 +12,7 @@ export const env = createEnv({
     SMTP_HOST: z.string(),
     SMTP_PORT: z.coerce.number(),
     SLACK_WEBHOOK_URL: z.string().optional(),
+    SLACK_CONTACT_WEBHOOK_URL: z.url().optional(),
     GH_API_TOKEN: z.string(),
     GH_USERNAME: z.string(),
     REDIS_URL: z.string(),
