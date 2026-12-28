@@ -8,6 +8,9 @@ export function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
+const BUTTON_STYLE =
+  "display:inline-block;padding:14px 24px;background:#171717;color:#ffffff;text-decoration:none;border:0;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;cursor:pointer;";
+
 export function emailLayout({
   locale,
   title,
@@ -21,15 +24,20 @@ export function emailLayout({
   title: string;
   body?: string;
   button: string;
-  url: string;
-  footer: string;
+  url?: string;
+  footer?: string;
   image?: string;
 }) {
+  const action = url
+    ? `<a href="${escapeHtml(url)}" style="${BUTTON_STYLE}">${button} &rarr;</a>`
+    : `<form method="post" style="margin:0;"><button type="submit" style="${BUTTON_STYLE}">${button}</button></form>`;
+
   return `<!doctype html>
-<html lang="${locale}">
+<html lang="${escapeHtml(locale)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)}</title>
 </head>
 <body style="margin:0;padding:0;background:#f5f5f5;font-family:Arial,Helvetica,sans-serif;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
@@ -43,11 +51,11 @@ export function emailLayout({
         <tr><td style="padding:32px;word-break:break-word;">
           <h1 style="margin:0 0 16px;font-size:24px;line-height:32px;color:#171717;">${escapeHtml(title)}</h1>
           ${body ? `<p style="margin:0 0 28px;font-size:16px;line-height:26px;color:#525252;">${escapeHtml(body)}</p>` : ""}
-          <a href="${escapeHtml(url)}" style="display:inline-block;padding:14px 24px;background:#171717;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">${button} &rarr;</a>
+          ${action}
         </td></tr>
         <tr><td style="padding:20px 32px;border-top:1px solid #e5e5e5;font-size:12px;line-height:20px;color:#737373;">
-          ${footer}<br>
-          <a href="${WEBSITE_URL}/${locale}/blog" style="color:#737373;">Victor Zarzar · Blog</a>
+          ${footer ? `${footer}<br>` : ""}
+          <a href="${WEBSITE_URL}/${escapeHtml(locale)}/blog" style="color:#737373;">Victor Zarzar · Blog</a>
         </td></tr>
       </table>
     </td></tr>

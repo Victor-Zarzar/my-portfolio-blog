@@ -12,6 +12,8 @@ export type NotificationType =
   | "security.two_factor_disabled"
   | "security.password_changed"
   | "account.profile_updated"
+  | "newsletter.subscribed"
+  | "newsletter.unsubscribed"
   | "integration.vercel_error"
   | "integration.cloudinary_error";
 
@@ -53,4 +55,11 @@ export type NotificationPanelProps = {
 export type NotificationItemProps = {
   notification: NotificationDto;
   onSelect: (notification: NotificationDto) => void;
+};
+
+export type Translation = {
+  locale: string;
+  slug: string;
+  title: string;
+  description?: string;
 };

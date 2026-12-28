@@ -1,17 +1,11 @@
 import * as Sentry from "@sentry/nextjs";
 import { and, eq, isNull } from "drizzle-orm";
 import { WEBSITE_URL } from "@/app/shared/config/app-config";
+import type { Translation } from "@/app/shared/types/notification/notification";
 import { db } from "@/lib/db";
 import { newsletter } from "@/lib/db/schemas/newsletter";
 import { subscribers } from "@/lib/db/schemas/subscribers";
 import { sendNewPostEmail } from "@/lib/email/send-new-post-email";
-
-type Translation = {
-  locale: string;
-  slug: string;
-  title: string;
-  description?: string;
-};
 
 export async function notifyNewPost({
   postId,

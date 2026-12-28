@@ -3,6 +3,7 @@ import { WEBSITE_URL } from "@/app/shared/config/app-config";
 import { db } from "@/lib/db";
 import { subscribers } from "../db/schemas/subscribers";
 import { sendNewsletterConfirmationEmail } from "../email/send-newsletter-confirmation-email";
+import { notifyNewsletter } from "./notify-subscribe";
 import { createToken, hashToken } from "./tokens";
 
 const CONFIRM_TTL_MS = 48 * 60 * 60 * 1000;
@@ -99,14 +100,20 @@ export async function confirmSubscription(token: string) {
     return null;
   }
 
-  await db
+  const [confirmed] = await db
     .update(subscribers)
     .set({
       status: "confirmed",
       confirmedAt: new Date(),
       confirmTokenHash: null,
+      unsubscribedAt: null,
     })
-    .where(eq(subscribers.id, row.id));
+    .where(and(eq(subscribers.id, row.id), eq(subscribers.status, "pending")))
+    .returning({ email: subscribers.email });
+
+  if (confirmed) {
+    await notifyNewsletter("newsletter.subscribed", confirmed.email);
+  }
 
   return { locale: row.locale };
 }
@@ -122,12 +129,17 @@ export async function findSubscriber(id: string) {
 }
 
 export async function unsubscribe(id: string) {
-  await db
+  const [removed] = await db
     .update(subscribers)
     .set({
       status: "unsubscribed",
       unsubscribedAt: new Date(),
       confirmTokenHash: null,
     })
-    .where(and(eq(subscribers.id, id), ne(subscribers.status, "unsubscribed")));
+    .where(and(eq(subscribers.id, id), ne(subscribers.status, "unsubscribed")))
+    .returning({ email: subscribers.email });
+
+  if (removed) {
+    await notifyNewsletter("newsletter.unsubscribed", removed.email);
+  }
 }

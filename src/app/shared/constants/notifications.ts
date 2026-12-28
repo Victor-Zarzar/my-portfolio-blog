@@ -23,4 +23,7 @@ export const notificationTranslationKeys = {
 
   "integration.vercel_error": "events.integration.vercelError",
   "integration.cloudinary_error": "events.integration.cloudinaryError",
+
+  "newsletter.subscribed": "events.newsletter.subscribed",
+  "newsletter.unsubscribed": "events.newsletter.unsubscribed",
 } as const satisfies Record<NotificationType, string>;
