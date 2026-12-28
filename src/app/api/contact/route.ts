@@ -22,13 +22,13 @@ const rateLimiter = new RateLimiterMemory({
 });
 
 async function sendSlackMessage(payload: SlackContactPayload) {
-  if (!env.SLACK_WEBHOOK_URL) {
+  if (!env.SLACK_CONTACT_WEBHOOK_URL) {
     return;
   }
 
   const text = `My portfolio contact from ${payload.name} <${payload.email}>`;
 
-  const res = await fetch(env.SLACK_WEBHOOK_URL, {
+  const res = await fetch(env.SLACK_CONTACT_WEBHOOK_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
