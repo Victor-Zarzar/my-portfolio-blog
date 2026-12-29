@@ -548,7 +548,7 @@ The application is deployed on Vercel for production use, with Neon PostgreSQL a
 ### Self-Hosted (VPS + Docker)
 
 Prefer to host on your own server? I wrote a step-by-step guide covering how to deploy Next.js with Docker on a VPS:
-[Deploy Next.js with Docker on a VPS](https://www.victorzarzar.com.br/blog/deploy-nextjs-docker-vps)
+[Deploy Next.js with Docker on a VPS](https://www.victorzarzar.com.br/blog/deploy-next-js-app-docker-vps)
 
 - **CI/CD Pipeline** - `.github/workflows/` with `ci.yaml`, `codeql-analysis.yaml`, `e2e.yaml`, `integration.yaml` and `release.yaml` for automated checks, security analysis, end-to-end tests and releases
 - **Dependabot** - Monthly automated dependency updates

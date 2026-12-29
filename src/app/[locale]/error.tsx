@@ -1,11 +1,18 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 import { Button } from "@/app/shared/ui/button";
 import { Link } from "@/i18n/navigation";
 
-export default function ErrorPage() {
+export default function ErrorPage({ error }: { error: unknown }) {
   const t = useTranslations("Error");
+
+  useEffect(() => {
+    Sentry.captureException(error);
+    console.error(error);
+  }, [error]);
 
   return (
     <main className="mx-auto mb-16 flex max-w-96 md:max-w-3xl flex-col items-start justify-center min-h-screen">

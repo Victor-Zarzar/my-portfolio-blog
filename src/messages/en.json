@@ -139,7 +139,10 @@
     "totalIssues": "Total Issues",
     "contributedTo": "Contributed to",
     "topLanguages": "Top Languages",
-    "repo": "Website"
+    "repo": "Website",
+    "unavailable": "We couldn't load the projects right now.",
+    "retry": "Try again",
+    "empty": "No projects to show right now."
   },
   "PrivacyPolicy": {
     "title": "Victor Zarzar | Privacy Policy",
@@ -928,7 +931,8 @@
   },
   "ProjectsTeaser": {
     "h2": "Featured projects",
-    "cta": "See all projects"
+    "cta": "See all projects",
+    "unavailable": "We couldn't load the projects right now."
   },
   "ContactTeaser": {
     "h2": "Let's work together?",
