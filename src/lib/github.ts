@@ -1,3 +1,5 @@
+import * as Sentry from "@sentry/nextjs";
+import { reportGithubError } from "@/app/shared/helpers/capture-server-error";
 import type {
   GithubProject,
   GithubStats,
@@ -64,16 +66,24 @@ export async function getStats(): Promise<GithubStats | null> {
         });
 
         if (!res.ok) {
+          reportGithubError("getStats", `GitHub responded with ${res.status}`, {
+            status: res.status,
+            body: await res.text(),
+          });
           return null;
         }
 
         const json = (await res.json()) as StatsResponse;
         if (json.errors?.length) {
+          reportGithubError("getStats", "GraphQL error", {
+            errors: json.errors,
+          });
           return null;
         }
 
         const user = json.data?.user;
         if (!user) {
+          reportGithubError("getStats", "User not returned");
           return null;
         }
 
@@ -132,7 +142,8 @@ export async function getStats(): Promise<GithubStats | null> {
           contributions,
           topLanguages,
         };
-      } catch {
+      } catch (err) {
+        Sentry.captureException(err, { tags: { source: "getStats" } });
         return null;
       }
     },
@@ -140,7 +151,7 @@ export async function getStats(): Promise<GithubStats | null> {
 }
 
 export async function getProjects(perPage = 20): Promise<GithubProject[]> {
-  return cacheWithRedis({
+  const projects = await cacheWithRedis<GithubProject[] | null>({
     key: cacheKeys.githubProjects(perPage),
     ttl: 60 * 60 * 3,
     fetcher: async () => {
@@ -188,15 +199,32 @@ export async function getProjects(perPage = 20): Promise<GithubProject[]> {
         });
 
         if (!res.ok) {
-          return [];
+          reportGithubError(
+            "getProjects",
+            `GitHub responded with ${res.status}`,
+            {
+              status: res.status,
+              body: await res.text(),
+            },
+          );
+          return null;
         }
 
         const json = (await res.json()) as RepoResponse;
         if (json.errors?.length) {
-          return [];
+          reportGithubError("getProjects", "GraphQL error", {
+            errors: json.errors,
+          });
+          return null;
         }
 
-        const repos = json.data?.user?.repositories?.nodes ?? [];
+        const user = json.data?.user;
+        if (!user) {
+          reportGithubError("getProjects", "User not returned");
+          return null;
+        }
+
+        const repos = user.repositories?.nodes ?? [];
 
         return repos.map((repo) => ({
           name: repo.name,
@@ -210,11 +238,14 @@ export async function getProjects(perPage = 20): Promise<GithubProject[]> {
               ?.map((node) => node.topic?.name)
               .filter((topic): topic is string => Boolean(topic)) ?? [],
         }));
-      } catch {
-        return [];
+      } catch (err) {
+        Sentry.captureException(err, { tags: { source: "getProjects" } });
+        return null;
       }
     },
   });
+
+  return projects ?? [];
 }
 
 export type ContributionDay = {
@@ -318,11 +349,19 @@ export async function getContributions(): Promise<GithubContributions | null> {
         });
 
         if (!res.ok) {
+          reportGithubError(
+            "getContributions",
+            `GitHub responded with ${res.status}`,
+            { status: res.status, body: await res.text() },
+          );
           return null;
         }
 
         const json = (await res.json()) as ContributionsResponse;
         if (json.errors?.length) {
+          reportGithubError("getContributions", "GraphQL error", {
+            errors: json.errors,
+          });
           return null;
         }
 
@@ -333,6 +372,7 @@ export async function getContributions(): Promise<GithubContributions | null> {
 
         const current = calendars[0];
         if (!current) {
+          reportGithubError("getContributions", "Calendar not returned");
           return null;
         }
 
@@ -357,7 +397,8 @@ export async function getContributions(): Promise<GithubContributions | null> {
         );
 
         return { days, total: current.totalContributions };
-      } catch {
+      } catch (err) {
+        Sentry.captureException(err, { tags: { source: "getContributions" } });
         return null;
       }
     },

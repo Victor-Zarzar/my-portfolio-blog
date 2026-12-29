@@ -139,7 +139,10 @@
     "totalIssues": "Total de Issues",
     "contributedTo": "Contribuiu para",
     "topLanguages": "Principais Linguagens",
-    "repo": "Site"
+    "repo": "Site",
+    "unavailable": "Não foi possível carregar os projetos no momento.",
+    "retry": "Tentar novamente",
+    "empty": "Nenhum projeto para mostrar no momento."
   },
   "PrivacyPolicy": {
     "title": "Victor Zarzar | Política de Privacidade",
@@ -928,7 +931,8 @@
   },
   "ProjectsTeaser": {
     "h2": "Projetos em destaque",
-    "cta": "Ver todos os projetos"
+    "cta": "Ver todos os projetos",
+    "unavailable": "Não foi possível carregar os projetos no momento."
   },
   "ContactTeaser": {
     "h2": "Vamos trabalhar juntos?",

@@ -34,7 +34,7 @@ export default async function AdminLayout({
       <SidebarInset className="min-w-0">
         <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center border-b bg-background">
           <div className="flex w-full items-center gap-2 px-4 lg:px-6">
-            <SidebarTrigger className="-ml-1 size-4" />
+            <SidebarTrigger className="-ml-1 size-5" />
             <Separator
               orientation="vertical"
               className="mr-2 data-[orientation=vertical]:h-4"

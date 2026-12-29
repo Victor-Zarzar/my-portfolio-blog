@@ -9,15 +9,17 @@ export async function cacheWithRedis<T>({
 }: CacheOptions<T>): Promise<T> {
   const cached = await redis.get(key);
 
-  if (cached) {
+  if (cached && cached !== "null") {
     return JSON.parse(cached) as T;
   }
 
   const fresh = await fetcher();
 
-  await redis.set(key, JSON.stringify(fresh), {
-    EX: ttl,
-  });
+  if (fresh !== null && fresh !== undefined) {
+    await redis.set(key, JSON.stringify(fresh), {
+      EX: ttl,
+    });
+  }
 
   return fresh;
 }

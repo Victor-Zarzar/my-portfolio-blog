@@ -9,3 +9,14 @@ export function captureServerError(message: string, error: unknown): void {
     },
   });
 }
+
+export function reportGithubError(
+  source: string,
+  message: string,
+  extra?: Record<string, unknown>,
+) {
+  Sentry.captureException(new Error(`[${source}] ${message}`), {
+    tags: { source },
+    extra,
+  });
+}
